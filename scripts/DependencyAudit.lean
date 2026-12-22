@@ -4,7 +4,8 @@ public import Lean
 
 /-! # References in the compiled proofs
 
-Follow constant types and values in this development and its pinned
+Follow constant types and values in this development, its port of
+the Bombieri–Vinogradov theorem and its pinned
 prime variance dependency. Include its analytic libraries, stopping
 at the named proof of nonvanishing New.grh.
 -/
@@ -16,7 +17,7 @@ private def source (env : Environment) (n : Name) : Name := Id.run do
   return env.header.moduleNames[i.toNat]!
 
 private def localModule (m : Name) : Bool :=
-  [`WindowSolution, `Windows, `PrimeResults, `PrimeVariance, `PrimeBridge, `PrimeSpectral].any (·.isPrefixOf m)
+  [`WindowSolution, `Direct, `LeanLab, `Windows, `PrimeResults, `PrimeVariance, `PrimeBridge, `PrimeSpectral].any (·.isPrefixOf m)
 
 private def vendor (m : Name) : Bool :=
   (`AffineGRH).isPrefixOf m || (`ErdosGRH).isPrefixOf m || (`Zeta23).isPrefixOf m

@@ -497,23 +497,13 @@ def spectrum (D : ℕ) :=
 /-- Additive phase at frequency x and integer n. -/
 def tone (x : ℚ) (n : ℕ) := Complex.exp (↑(n*(x:ℝ)) * (2 * Real.pi * Complex.I))
 
-/-- Linear combination of the selected phases. -/
-def synth (D : ℕ) (b : ℚ → ℂ) (n : ℕ) :=
-  ∑ x ∈ spectrum D, b x * tone x n
-
 /-- Hilbert space of complex vectors indexed by a finite block. -/
 abbrev VectorOn (s : Finset ℕ) := EuclideanSpace ℂ ↥s
 
-/-- The subspace spanned by the phases on a block. -/
-def space (D : ℕ) (s : Finset ℕ) : Submodule ℂ (VectorOn s) where
-  carrier := { v | ∃ b : ℚ → ℂ, ∀ n : ↥s, v n = synth D b n }
-  zero_mem' := ⟨0,fun _ => by simp [synth]⟩
-  add_mem' := by
-    rintro u v ⟨a,ha⟩ ⟨b,hb⟩
-    exact ⟨a+b,fun n => by simp [ha,hb,synth,add_mul,sum_add_distrib]⟩
-  smul_mem' := by
-    rintro c u ⟨b,hb⟩
-    exact ⟨c • b,fun n => by simp [hb,synth,mul_sum,mul_assoc]⟩
+/-- The subspace spanned by the restricted phases with denominator at most D. -/
+def space (D : ℕ) (s : Finset ℕ) : Submodule ℂ (VectorOn s) :=
+  Submodule.span ℂ ((fun x : ℚ => (WithLp.toLp 2 (fun n : ↥s => tone x n) : VectorOn s)) ''
+    (spectrum D : Set ℚ))
 
 /-- Projection on each length H block of positive integers for D = 2P⁷. -/
 def project (P H : ℕ) (f : ℕ → ℂ) (n : ℕ) : ℂ :=

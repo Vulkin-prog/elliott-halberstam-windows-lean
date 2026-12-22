@@ -7,11 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-GRH_USERS = {
-    "pairs", "pairsAlong", "illustration", "tuples", "tuplesAlong", "fixedLevel",
-    "covariance", "largeValues", "absoluteLower", "absoluteUpper", "forward", "reverse",
-    "explicitFormula", "moments", "dyadicMoment"
-}
+GRH_USERS = set()
 NONVANISHING = "New.grh"
 
 

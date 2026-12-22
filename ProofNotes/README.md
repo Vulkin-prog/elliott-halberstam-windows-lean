@@ -1,6 +1,6 @@
-# Shorter intervals for the common-window criterion
+# Shorter windows and the prime conductor example
 
-These proofs extend the [first edition](https://doi.org/10.5281/zenodo.25484619) on the `proof-notes` branch. They are separate from the [29 statements at 41bade9](https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/blob/41bade9f0589d9268a3496199f07e73b4e6aa878/WindowChallenge.lean). This branch changes neither the statement file nor its solutions.
+These proofs extend the [first edition](https://doi.org/10.5281/zenodo.25484619) on the `proof-notes` branch. They are separate from the [29 statements at 4efb3b7](https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/blob/4efb3b705af54850a096b06076dcd656c5898155/WindowChallenge.lean). This branch changes neither the statement file nor its solutions.
 
 ## Which conclusions change?
 
@@ -50,6 +50,18 @@ For the exclusions in Theorem 2.1, the new Fourier maximum satisfies the same bo
 For Theorem 2.2 the change in each zero sum saves every power of $L$. Both sums have modulus $O_b(L)$. Telescoping products transfers this saving to each pair of heights and each fixed tuple. There are at most $Q^2$ characters in the band. At a modulus $q$ there are at most $\varphi(q)^{2r}$ primitive tuples before exclusions. Thus the changes in the normalised covariance and the absolute tuple mass are respectively $O_{b,A}(L^{-A})$ and $O_{b,r,A}(Q^{2r}L^{-A})$ for each fixed $A$, uniform for $|t|,|s|\le X/2$. Every old large value still qualifies after halving the positive threshold.
 
 Proposition 13.1 concerns a uniform bound for $F$ itself at and beyond the cutoff. Here it is enough to bound $X^{\rho-1/2}F(\rho-it)$ at discarded zeros. In particular the line result imposes no small-tail condition on either boundary. It gives no claim of optimality for the zero criterion.
+
+## Prime conductors in the example of §13
+
+Let $N_L$ count primes in $(Q/2,Q]$ that pass the conductor restrictions of Theorem 2.1. In [PrimeBand](PrimeBand.lean) we prove the following estimates for every fixed admissible $b$.
+
+$
+\left|N_L \log Q - Q/2\right| \le 5Q/L
+\quad\text{for all sufficiently large } L,\qquad
+N_L \log Q / Q \longrightarrow 1/2.
+$
+
+The result uses Bombieri–Vinogradov at modulus one, the count of excluded moduli in §9 and the logarithmic weights of the primes on this interval. In particular there are eligible prime moduli at **every** sufficiently large scale. For every fixed $r\ge1$ and $0<\alpha<\theta<1$, `prime_witness` gives one such modulus and an admissible tuple of $2r$ distinct primitive characters, each of order greater than $\exp(L^\alpha)$. These conclusions are independent of Dirichlet GRH.
 
 ## Lean proofs
 

@@ -11,6 +11,8 @@ def run(*args):
 
 def main():
     targets = {
+        "band_approx":False, "excluded_primes":False, "sample_error":False,
+        "sample_limit":False, "prime_witness":False,
         "radii":False, "kernel_edge":False, "kernel_line":False,
         "stable_edge":False, "stable_line":True, "Stable.complete_iff":False,
         "Stable.transfer":False, "fixed_level":True, "pairs_edge":True,

@@ -6,7 +6,7 @@ How much information on zeros is needed to recover the distribution of primes in
 
 [Read the 29 statements](WindowChallenge.lean) · [See the proofs](WindowSolution.lean) · [Find a result by number](docs/proof-map.md) · [Changes from the paper](docs/changes.md)
 
-**Supplementary branch** · [Shorter windows for Theorems 1.1, 2.1 and 2.2](ProofNotes/README.md). [Alternative proofs following the paper](Direct/README.md). These additions are separate from the 29 Comparator statements on the main branch.
+**Supplementary branch** · [Shorter windows for Theorems 1.1, 2.1 and 2.2](ProofNotes/README.md) and [the prime conductor example of §13](ProofNotes/PrimeBand.lean). These additions are separate from the 29 Comparator statements on the main branch.
 
 ## The pair criterion
 
@@ -74,7 +74,9 @@ The two cases in Proposition 13.1 correspond to $a=0$ and $a=b+1$. Necessity all
 
 The [manifest](lake-manifest.json) pins [the prime variance project](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce), registered as [PALOMAR-2026-12-22-000089 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000089&version=1). It supplies character and sieve estimates, the analytic bridge and upstream libraries. We use Zeta23 for local counts and multiplicities. The explicit formula for this weight is proved here.
 
-Fifteen of the 29 compiled proofs reach `New.grh`, the proof of Dirichlet nonvanishing in the half-plane to the right of the critical line. This stronger input replaces parts of the printed arguments in §§4, 6, 7 and 12. It is proved in the pinned dependency and adds no axiom. The large sieve of Theorem 10.1, the coset estimate and the strip theorems are among the fourteen comparisons without this dependency. The proofs use neither Chowla nor the affine correlation theorem.
+All 29 selected proofs follow [arguments independent of Dirichlet GRH](Direct/README.md). The explicit formula moves the contour to −1/25, the dyadic bound comes from the multiplicative large sieve, and the low range uses the classical Bombieri–Vinogradov theorem. For that theorem we adapted 67 modules from Steve Hubbard’s [PALOMAR-2026-10-22-000026](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-22-000026&version=1), including work by the PrimeNumberTheoremAnd contributors. See the [credits, changes and checksums](THIRD_PARTY/goldbach-lean/CHANGES.md).
+
+The build also imports an earlier line of proof using `New.grh` from the pinned library. The dependency check traverses the proof terms from all 29 results and fails if it reaches that theorem. The proofs use neither Chowla nor the affine correlation theorem.
 
 [Source metadata](formalization.yaml) identifies the mathematical background and earlier Lean projects. The paper describes a Lean 4.35.0 proof for subgroups in `SignedUnion.lean`. The present argument treats the translated case directly. Brice Pouly is the author and responsible maintainer. OpenAI Codex (GPT-6) developed and checked the Lean proofs and documentation under his direction. The paper reports AI assistance as well. No independent human review is claimed.
 
@@ -87,10 +89,11 @@ lake exe cache get
 lake build
 bash scripts/check.sh
 python3 scripts/routes.py --json
+python3 scripts/direct.py
 ~~~
 
 [WindowChallenge](WindowChallenge.lean) imports only Mathlib. Its 29 proof placeholders specify the mathematical claims for one [Comparator configuration](comparator.json). [WindowSolution](WindowSolution.lean) imports [Windows](Windows.lean) privately, repeats the statements and definitions and supplies all proofs. The two modules are checked separately. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The specification exceeds the preferred 300 lines so that all definitions and results remain readable in one comparison.
 
-The local checks compare the source statements, build both modules, inspect axioms and trace the references to the imported proof. The separate [manual Palomar workflow](.github/workflows/palomar.yml) runs the full mechanical preflight on a chosen commit. This job has read-only access and cannot submit or register the result.
+The local checks compare the source statements, build both modules, [compare compiled constants](scripts/Constants.lean), inspect axioms and trace the references in all the compiled proofs. The separate [manual Palomar workflow](.github/workflows/palomar.yml) runs the full mechanical preflight on a chosen commit. This job has read-only access and cannot submit or register the result.
 
 New code and documentation are under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [first edition](https://doi.org/10.5281/zenodo.25484619) retains its CC BY 4.0 licence.

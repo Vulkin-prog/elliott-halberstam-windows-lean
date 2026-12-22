@@ -184,15 +184,15 @@ def PairEstimate (b : ℝ) :=
   GridEstimate X (fun L t => ∑ q ∈ moduli (Q b L), pairMax b L t q / φ q)
 
 /-- Theorem 1.1. The distinct-character criterion is equivalent to Elliott–Halberstam. -/
-theorem pairs : ElliottHalberstam ↔ ∀ b, Admissible b → PairEstimate b := EHWindow.pair_criterion
+theorem pairs : ElliottHalberstam ↔ ∀ b, Admissible b → PairEstimate b := EHWindow.Direct.pair_criterion
 
 /-- The same equivalence for any fixed admissible sequence tending to zero. -/
 theorem pairsAlong {β : ℕ → ℝ} (ht : Tendsto β atTop (𝓝 0)) (ha : ∀ n, Admissible (β n)) :
-    ElliottHalberstam ↔ ∀ n, PairEstimate (β n) := EHWindow.pair_sequence ht ha
+    ElliottHalberstam ↔ ∀ n, PairEstimate (β n) := EHWindow.Direct.pair_sequence ht ha
 
 /-- The illustrative level in Section 1 follows from the estimate at b = 1/100. -/
 theorem illustration :
-    T (1/100) < 2.35 ∧ (PairEstimate (1/100) → MaximalAt 0.98434) := EHWindow.example_fixed
+    T (1/100) < 2.35 ∧ (PairEstimate (1/100) → MaximalAt 0.98434) := EHWindow.Direct.example_fixed
 
 /-- The width in the abstract, including its constant term as b decreases to zero. -/
 theorem halfWidth :
@@ -251,17 +251,17 @@ def TupleEstimate (r : ℕ) (α θ b : ℝ) :=
 /-- Theorem 2.1. The equivalence holds for every fixed positive r and 0 < α < θ.
 The paper assumes θ < 1 to make the exclusions nontrivial. -/
 theorem tuples (hr : 0 < r) (ha : 0 < α) (hθ : α < θ) :
-    ElliottHalberstam ↔ ∀ b, Admissible b → TupleEstimate r α θ b := EHWindow.tuple_criterion hr ha hθ
+    ElliottHalberstam ↔ ∀ b, Admissible b → TupleEstimate r α θ b := EHWindow.Direct.tuple_criterion hr ha hθ
 
 /-- The tuple criterion along an arbitrary admissible sequence tending to zero. -/
 theorem tuplesAlong (hr : 0 < r) (ha : 0 < α) (hθ : α < θ)
     {β : ℕ → ℝ} (ht : Tendsto β atTop (𝓝 0)) (hb : ∀ n, Admissible (β n)) :
-    ElliottHalberstam ↔ ∀ n, TupleEstimate r α θ (β n) := EHWindow.tuple_sequence hr ha hθ ht hb
+    ElliottHalberstam ↔ ∀ n, TupleEstimate r α θ (β n) := EHWindow.Direct.tuple_sequence hr ha hθ ht hb
 
 /-- At fixed b the tests are equivalent and imply the maximal form below (2.4). -/
 theorem fixedLevel (hb : Admissible b) (hr : 0 < r) (ha : 0 < α) (hθ : α < θ) :
     (PairEstimate b ↔ TupleEstimate r α θ b) ∧
-    (PairEstimate b → ∀ u, u < level b → MaximalAt u) := EHWindow.fixed_tests hb hr ha hθ
+    (PairEstimate b → ∀ u, u < level b → MaximalAt u) := EHWindow.Direct.fixed_tests hb hr ha hθ
 
 /-- In the range θ < 1 every surviving tuple has distinct entries of large order. -/
 theorem distinct (hb : Admissible b) (α : ℝ) (hθ : θ < 1) (r : ℕ) :
@@ -305,7 +305,7 @@ Only the threshold for L needs to depend on B. -/
 theorem covariance (hb : Admissible b) :
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∀ᶠ L : ℕ in atTop, ∀ t s : ℝ,
       |t| ≤ (L:ℝ)^B → |s| ≤ (L:ℝ)^B →
-      ‖correlation b L t s - (predicted b L t s:ℂ)‖ ≤ C := EHWindow.Mix.covariance hb
+      ‖correlation b L t s - (predicted b L t s:ℂ)‖ ≤ C := EHWindow.Direct.covariance hb
 
 /-- The number of large values on the same conductor band at a given height. -/
 def tallCount (b : ℝ) (L : ℕ) (t a : ℝ) :=
@@ -315,7 +315,7 @@ def tallCount (b : ℝ) (L : ℕ) (t a : ℝ) :=
 /-- At each height a positive proportion reaches the stated threshold. -/
 theorem largeValues (hb : Admissible b) :
     ∃ a : ℝ, 0 < a ∧ ∀ B : ℝ, ∀ᶠ L : ℕ in atTop, ∀ t : ℝ, |t| ≤ (L:ℝ)^B →
-      a*Q b L^2 ≤ tallCount b L t a := EHWindow.Mix.positive_proportion hb
+      a*Q b L^2 ≤ tallCount b L t a := EHWindow.Direct.positive_proportion hb
 
 /-- Sum (2.6) with absolute values before summing the products of zero sums. -/
 def absoluteMass (r : ℕ) (α θ b : ℝ) (L : ℕ) (t : ℝ) (z : ∀ q : ℕ, UnitClass q) :=
@@ -326,13 +326,13 @@ def absoluteMass (r : ℕ) (α θ b : ℝ) (L : ℕ) (t : ℝ) (z : ∀ q : ℕ,
 theorem absoluteLower (hb : Admissible b) (hr : 0 < r) :
     ∃ c : ℝ, 0 < c ∧ ∀ α θ : ℝ, 0 < α → α < θ → ∀ B : ℝ, ∀ᶠ L : ℕ in atTop,
       ∀ t : ℝ, |t| ≤ (L:ℝ)^B → ∀ z : ∀ q : ℕ, UnitClass q,
-        c*Q b L^(2*r)*(L:ℝ)^((r:ℝ)/2) ≤ absoluteMass r α θ b L t z := EHWindow.Mix.mass_lower hb hr
+        c*Q b L^(2*r)*(L:ℝ)^((r:ℝ)/2) ≤ absoluteMass r α θ b L t z := EHWindow.Direct.mass_lower hb hr
 
 /-- Matching upper bound for pairs. It holds for arbitrary exclusion parameters. -/
 theorem absoluteUpper (hb : Admissible b) :
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∀ᶠ L : ℕ in atTop, ∀ t : ℝ, |t| ≤ (L:ℝ)^B →
       ∀ α θ : ℝ, ∀ z : ∀ q : ℕ, UnitClass q,
-        absoluteMass 1 α θ b L t z ≤ C*Q b L^2*√(L:ℝ) := EHWindow.Mix.mass_upper hb
+        absoluteMass 1 α θ b L t z ≤ C*Q b L^2*√(L:ℝ) := EHWindow.Direct.mass_upper hb
 
 /-! ## Mellin inversion and the passage to primes -/
 
@@ -422,11 +422,11 @@ def WeightedEstimate (b : ℝ) (U : ℕ → ℝ) :=
 /-- Proposition 4.1. Elliott–Halberstam gives the weighted bound.
 At the lower cutoff the bound is unconditional. -/
 theorem forward (hb : Admissible b) :
-    (ElliottHalberstam → WeightedEstimate b (Q b)) ∧ WeightedEstimate b (low b) := EHWindow.weighted_forward hb
+    (ElliottHalberstam → WeightedEstimate b (Q b)) ∧ WeightedEstimate b (low b) := EHWindow.Direct.weighted_forward hb
 
 /-- Proposition 5.1. Recover sharp intervals with the supremum inside the sum. -/
 theorem reverse (hb : Admissible b) (h : WeightedEstimate b (Q b))
-    (hθ : θ < level b) : MaximalAt θ := EHWindow.weighted_reverse hb h hθ
+    (hθ : θ < level b) : MaximalAt θ := EHWindow.Direct.weighted_reverse hb h hθ
 
 /-- Lemma 6.1. Uniform formula in a closed window, with an explicit power of L. -/
 theorem explicitFormula (hb : Admissible b) (B : ℝ) :
@@ -434,7 +434,7 @@ theorem explicitFormula (hb : Admissible b) (B : ℝ) :
       ∀ {χ : DC q}, χ.IsPrimitive → ∀ t : ℝ, |t| ≤ (L:ℝ)^B →
         ‖(∑' n : ℕ, χ n * primeTerm b L t n) -
           ((if q = 1 then pole b L t else 0) - (↑(√(X L)):ℂ)*Z b L t χ)‖ ≤
-          X L^b * (L:ℝ)^(max 1 B + 1) := EHWindow.lemma_6_1 hb B
+          X L^b * (L:ℝ)^(max 1 B + 1) := EHWindow.Direct.lemma_6_1 hb B
 
 /-- The largest modulus of the primitive character sum at a fixed conductor. -/
 def Pmax (b : ℝ) (L : ℕ) (t : ℝ) (q : ℕ) :=
@@ -445,14 +445,14 @@ on every selection S of the moduli up to Q. -/
 theorem moments (hb : Admissible b) {S : ℕ → Finset ℕ}
     (hs : ∀ᶠ L in atTop, S L ⊆ moduli (Q b L)) (hr : 0 < r) :
     GridEstimate (fun L => √(X L)) (fun L t => ∑ q ∈ S L, Pmax b L t q / φ q) ↔
-    GridEstimate (fun L => X L^r) (fun L t => ∑ q ∈ S L, Pmax b L t q^(2*r) / φ q) := EHWindow.even_moment hb hs hr
+    GridEstimate (fun L => X L^r) (fun L t => ∑ q ∈ S L, Pmax b L t q^(2*r) / φ q) := EHWindow.Direct.even_moment hb hs hr
 
 /-- Lemma 7.2. The dyadic second moment with logarithmic exponent two. -/
 theorem dyadicMoment (hb : Admissible b) (B : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ L : ℕ in atTop, ∀ t : ℝ, |t| ≤ (L:ℝ)^B →
       ∀ U : ℝ, 1 ≤ U → U ≤ Q b L →
         ∑ q ∈ (moduli (min (2*U) (Q b L))).filter (fun q : ℕ => U < (q:ℝ)),
-          (∑ χ ∈ prim q, ‖Z b L t χ‖^2) / φ q ≤ C*((U+X L/U)*(L:ℝ)^2) := EHWindow.dyadic_second_moment hb B
+          (∑ χ ∈ prim q, ‖Z b L t χ‖^2) / φ q ≤ C*((U+X L/U)*(L:ℝ)^2) := EHWindow.Direct.dyadic_second_moment hb B
 
 /-! ## The finite Fourier bound -/
 
@@ -523,23 +523,13 @@ def spectrum (D : ℕ) :=
 /-- Additive phase at frequency x and integer n. -/
 def tone (x : ℚ) (n : ℕ) := Complex.exp (↑(n*(x:ℝ)) * (2 * Real.pi * Complex.I))
 
-/-- Linear combination of the selected phases. -/
-def synth (D : ℕ) (b : ℚ → ℂ) (n : ℕ) :=
-  ∑ x ∈ spectrum D, b x * tone x n
-
 /-- Hilbert space of complex vectors indexed by a finite block. -/
 abbrev VectorOn (s : Finset ℕ) := EuclideanSpace ℂ ↥s
 
-/-- The subspace spanned by the phases on a block. -/
-def space (D : ℕ) (s : Finset ℕ) : Submodule ℂ (VectorOn s) where
-  carrier := { v | ∃ b : ℚ → ℂ, ∀ n : ↥s, v n = synth D b n }
-  zero_mem' := ⟨0,fun _ => by simp [synth]⟩
-  add_mem' := by
-    rintro u v ⟨a,ha⟩ ⟨b,hb⟩
-    exact ⟨a+b,fun n => by simp [ha,hb,synth,add_mul,sum_add_distrib]⟩
-  smul_mem' := by
-    rintro c u ⟨b,hb⟩
-    exact ⟨c • b,fun n => by simp [hb,synth,mul_sum,mul_assoc]⟩
+/-- The subspace spanned by the restricted phases with denominator at most D. -/
+def space (D : ℕ) (s : Finset ℕ) : Submodule ℂ (VectorOn s) :=
+  Submodule.span ℂ ((fun x : ℚ => (WithLp.toLp 2 (fun n : ↥s => tone x n) : VectorOn s)) ''
+    (spectrum D : Set ℚ))
 
 /-- Projection on each length H block of positive integers for D = 2P⁷. -/
 def project (P H : ℕ) (f : ℕ → ℂ) (n : ℕ) : ℂ :=
@@ -568,6 +558,9 @@ theorem compression {Q : ℝ} {M P H : ℕ} (h : Compatible Q M P H) (f g : ℕ 
       1060*Q^2/P * √(mass M f) * √(mass M g) := by
   obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := h
   have hh : EHWindow.Sieve.Level Q M P H := ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩
+  have hp (u : ℕ → ℂ) : project P H u = EHWindow.Sieve.projectP P H u :=
+    EHWindow.Sieve.projected_span P H u
+  rw [hp f, hp g]
   exact EHWindow.Sieve.lemma_11_1 hh f g
 
 /-- Lemma 11.2. The projection of a vector supported on the larger primes. -/
@@ -577,6 +570,9 @@ theorem projection {Q : ℝ} {M P H : ℕ} (h : Compatible Q M P H) {f : ℕ →
       2400*ztwo * (Real.log (2*(P:ℝ)) / Real.log Q) * mass M f := by
   obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := h
   have hh : EHWindow.Sieve.Level Q M P H := ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩
+  have hp (u : ℕ → ℂ) : project P H u = EHWindow.Sieve.projectP P H u :=
+    EHWindow.Sieve.projected_span P H u
+  rw [hp f]
   exact EHWindow.Sieve.lemma_11_2 hh hf
 
 /-! ## Necessary and sufficient half-widths in the strip problem -/

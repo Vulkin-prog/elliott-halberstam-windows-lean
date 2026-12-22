@@ -18,3 +18,4 @@ public import Direct.Tuples
 public import Direct.PNT
 public import Direct.Average
 public import Direct.Mass
+public import Direct.Illustration

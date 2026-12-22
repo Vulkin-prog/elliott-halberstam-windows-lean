@@ -18,8 +18,8 @@ project:
     coefficients on primes up to Q^1.001, with primitive conductors in (Q/2,Q].
     We also determine the exact limiting half-width for bounded holomorphic
     functions satisfying the specified strip boundary bounds. This last result
-    concerns those bounds alone. The Lean proofs use a separately verified
-    Dirichlet nonvanishing theorem, with no additional analytic axiom.
+    concerns those bounds alone. The proofs use the classical
+    Bombieri–Vinogradov theorem. They require no GRH input.
   authors:
     - name: Brice Pouly
       github: Vulkin-prog
@@ -92,6 +92,14 @@ sources:
     relationship: background
     note: Earlier work on character sums, also the source of the pinned Lean library below.
 related_formalizations:
+  - id: https://github.com/sthubbar/goldbach-lean/tree/4d87394fed5e86a866ec2335621dc1b57f2e0c9d/entries/bombierivinogradov1965
+    relationship: builds-on
+    note: >-
+      Steve Hubbard and the PrimeNumberTheoremAnd contributors,
+      PALOMAR-2026-10-22-000026 v1. We ported 67 modules to 4.37.1 for the
+      classical Bombieri–Vinogradov theorem and the maximum over endpoints.
+      THIRD_PARTY/goldbach-lean documents the adaptations, licences, upstream
+      AI contribution and hashes. The present port is our responsibility.
   - id: https://doi.org/10.5281/zenodo.25484619
     relationship: independent
     note: >-
@@ -103,7 +111,7 @@ related_formalizations:
     note: >-
       Brice Pouly, PALOMAR-2026-12-22-000089 v1. Direct Lake dependency.
       We use large sieve bounds, finite character identities, estimates for
-      prime sums, the analytic libraries and the proof of nonvanishing.
+      prime sums and the analytic libraries.
       The individual variance lower bound is not an assumption here.
   - id: https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785
     relationship: builds-on
@@ -114,7 +122,8 @@ related_formalizations:
     relationship: builds-on
     note: >-
       Anthropic's readable version of Levent Alpöge's nonvanishing proof,
-      via the previous two projects. The imported theorem is New.grh.
+      via the previous two projects. Only alternative proofs in Windows use
+      New.grh. No selected proof depends on it.
   - id: https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d
     relationship: builds-on
     note: >-
@@ -161,8 +170,8 @@ known_gaps:
     Elliott–Halberstam conjecture when required for all admissible b.
     The converse in the strip problem alone gives no new zero criterion.
   - >-
-    The formalization proves the statements by partly different methods.
-    Fifteen compared declarations use a Lean proof of Dirichlet nonvanishing.
-    In particular the proofs of the lower range in Proposition 4.1 and the
-    bounds in Lemmas 6.1 and 7.2 use stronger inputs than the printed proofs.
-    The README distinguishes the two routes and records the conventions.
+    The first edition and the selected proofs use some different arguments.
+    In particular Section 5 uses a single trigonometric polynomial at one
+    scale. Direct/README.md and docs/changes.md document these differences.
+    The analytic libraries also supply a proof of Dirichlet nonvanishing used
+    in earlier variants. None of the 29 selected proofs uses that theorem.

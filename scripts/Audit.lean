@@ -1,11 +1,9 @@
 module
 
 import WindowSolution
-import AffineGRH.New.Main
 
-/-! # Check the imported input and the complete comparison list -/
+/-! # Check all the selected proofs -/
 
-#print axioms New.grh
 #print axioms CommonWindow.finiteWindow
 #print axioms CommonWindow.onLine
 #print axioms CommonWindow.pairs

@@ -8,7 +8,7 @@ import tempfile
 from routes import ROOT, NONVANISHING, visit, path
 
 TARGETS = [
-    "origin_simple", "den_left", "left_log", "full_heights",
+    "example_fixed", "origin_simple", "den_left", "left_log", "full_heights",
     "residues", "explicit_window", "lemma_6_1",
     "weighted_sieve", "stair_sum", "cut_measure", "cut_error", "dyadic_second_moment",
     "imprimitive_formula", "max_transfer", "primitive_bound", "lemma_7_1", "transfer_close", "weighted_iff_primitive", "zeta_gap", "Z_one", "weighted_one", "weighted_iff_discrete",
@@ -25,8 +25,7 @@ def main():
     assert len(set(names)) == len(names)
     text = (ROOT / 'scripts/DependencyAudit.lean').read_text()
     assert text.count('`WindowSolution') == 2
-    text = text.replace('`WindowSolution', '`Direct')
-    text = text.replace('`Windows,', '`Windows, `ProofNotes, `LeanLab,')
+    text = text.replace('`WindowSolution, ', '').replace('`WindowSolution', '`Direct')
     with tempfile.TemporaryDirectory() as d:
         audit = Path(d)/"Refs.lean"
         audit.write_text(text)
