@@ -117,3 +117,11 @@ After shifting, the frequencies remain distinct modulo one. A complete-period Gr
 ## Lemma 11.1. Quantitative compression
 
 Partial summation over the exact additive denominators gives the factor $28M/D+8Q/K$ for the weighted sample products. This avoids organizing the denominators in dyadic intervals. In units of $Q^2/P$, the high-index part costs at most 109, truncating the totient costs 6, and the block approximation costs 150. The frozen matrix annihilates each residual vector by residue-class orthogonality. Thus `residual_bound` has constant 265 with one input in the orthogonal complement. `compression_diff` gives constant 1060 for arbitrary inputs and includes the difference of two nested compressions.
+
+## Theorem 10.1. From compression to the asymptotic formula
+
+The admissible starting point $P=\lceil 2+2N/Q\rceil$ allows a direct recursion. Double this integer until the next level would violate $P^{100}\le Q$. [Telescope](../Windows/Telescope.lean) pays for all subsequent differences and the terminal error from the single bound $(106000+2120\,C_0)\log(8P)/P$, where $C_0=2400\,\zeta(2)$. This gives the logarithm in the theorem uniformly up to $Q^{1.001}$.
+
+[PrimitiveKernel](../Windows/PrimitiveKernel.lean) expands the exact character sum, including the zero at a nonunit. For distinct primes $m,n$ the divisor $d$ of $|m-n|$ is prime to both. Counting the excluded multiples of $m$ or $n$ in $k$ at fixed $d$ bounds the error per entry by $(Q/m+Q/n)\tau(|m-n|)$. This alternative estimate combines with the treatment of small primes in one sum of squares. A mean bound for $\tau^2$ suffices. [ErrorNorm](../Windows/ErrorNorm.lean) gives $Q^{1.9}$ for their combined operator norm, for sufficiently large $Q$.
+
+[PrimeForms](../Windows/PrimeForms.lean) proves the estimate directly for pairs of complex vectors, on any subset of the primes up to the stated real length. [AsymptoticSieve](../Windows/AsymptoticSieve.lean) specializes it to (10.1), with the exact diagonal and an absolute constant.

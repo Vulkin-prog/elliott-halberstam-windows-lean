@@ -1,6 +1,7 @@
 module
 
 public import Windows.Induction
+public import Windows.LogPower
 public import PrimeVariance.SharpTwists
 import PrimeBridge
 import AffineGRH.New.Main
@@ -89,14 +90,6 @@ theorem uniform_sharp (hθ : 1/2 < θ) :
   rw [Real.sqrt_eq_rpow,← Real.rpow_add hx',add_sub_cancel]
   linarith [Real.one_le_rpow hx (by linarith : 0 ≤ θ)]
 
-
-theorem power_beats_log {δ : ℝ} (hd : 0 < δ) (C A : ℝ) :
-    ∀ᶠ x : ℝ in atTop, C * Real.log x ^ A ≤ x^δ := by
-  have he := ((isLittleO_log_rpow_rpow_atTop A hd).const_mul_left C).bound
-    (by norm_num : (0:ℝ) < 1)
-  filter_upwards [he,eventually_ge_atTop 0] with x hx h
-  simp only [one_mul,Real.norm_eq_abs,abs_of_nonneg (Real.rpow_nonneg h δ)] at hx
-  exact (le_abs_self _).trans hx
 
 theorem power_margin (hθ : θ < 1) (C A : ℝ) :
     ∀ᶠ x : ℝ in atTop, C*x^θ ≤ x * Real.log x^(-A) := by

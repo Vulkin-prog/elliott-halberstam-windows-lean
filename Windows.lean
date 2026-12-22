@@ -90,3 +90,12 @@ public import Windows.Ladder
 public import Windows.CompressionSteps
 public import Windows.Telescope
 public import Windows.InitialLevel
+public import Windows.LogPower
+public import Windows.PrimeKernel
+public import Windows.PrimeError
+public import Windows.SquareErrors
+public import Windows.ErrorNorm
+public import Windows.PrimitiveKernel
+public import Windows.PrimeOperator
+public import Windows.PrimeForms
+public import Windows.AsymptoticSieve
