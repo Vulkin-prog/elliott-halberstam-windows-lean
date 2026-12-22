@@ -16,6 +16,12 @@ $$
 
 The compiled proof of `lemma_6_1` does not refer to `New.grh`. It uses `ErdosGRH.integral_vertical_eq_of_strip` from [PrimeBridge's contour library](https://github.com/Vulkin-prog/prime-variance-lean/blob/ee507c1dca1c2d8ad825ade691d9069d1abea1ce/ErdosGRH/Bridge/ContourShift.lean) for a Mellin shift. This is a theorem for analytic functions with decay on a strip. It assumes no nonvanishing conjecture.
 
+## The transfer in §6 and Lemma 7.1
+
+[Transfer](Transfer.lean) deduces the imprimitive formula, the primitive bound and the moment comparison from the direct contour proof. The summation over divisors and the moment interpolation are shared with the first implementation.
+
+[ZeroFree](ZeroFree.lean) uses the classical zero-free region for the Riemann zeta function with exponent nine. At polynomial heights in $L$, it gives $(1-\Re\rho)L\ge 2L^{1/3}$ throughout the window at conductor one, for sufficiently large $L$. [One](One.lean) deduces the saving needed to replace the continuous main term by the sum at modulus one.
+
 ## Lemma 7.2
 
 [Dyadic](Dyadic.lean) proves `dyadic_second_moment` with exactly the logarithmic exponent two in the paper. It uses the direct proof of Lemma 6.1 above.

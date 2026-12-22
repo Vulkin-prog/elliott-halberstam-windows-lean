@@ -11,6 +11,7 @@ TARGETS = [
     "origin_simple", "den_left", "left_log", "full_heights",
     "residues", "explicit_window", "lemma_6_1",
     "weighted_sieve", "stair_sum", "cut_measure", "cut_error", "dyadic_second_moment",
+    "imprimitive_formula", "max_transfer", "primitive_bound", "lemma_7_1", "transfer_close", "weighted_iff_primitive", "zeta_gap", "Z_one", "weighted_one", "weighted_iff_discrete",
 ]
 
 def run(*cmd):
