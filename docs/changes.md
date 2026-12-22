@@ -135,3 +135,7 @@ The admissible starting point $P=\lceil 2+2N/Q\rceil$ allows a direct recursion.
 The proof of [NormalPNT](../Windows/NormalPNT.lean) treats every pair of real endpoints in $[R X^{-1/10000},R X^{1/10000}]$. The interval is open on the left and closed on the right. After one logarithm is removed, Abel summation and continuous integration by parts compare the remaining oscillating Gaussian weight with its integral. The estimate for $\psi(x)-x$ comes from the conductor-one case of the same checked input as in §4. The estimate for $\psi-\vartheta$ is in Mathlib.
 
 After the exact change of variable, the first absolute moment of a Gaussian bounds both the linear term in $z$ and the cost of extending the integral to the real line. [NormalAverage](../Windows/NormalAverage.lean) gives a uniform bounded error for all polynomially bounded frequencies and also evaluates the short integral on $(-2,-1]$. The endpoint convention on this auxiliary test differs from the open interval in the paper. It has no effect on the limiting integral.
+
+## §12. Gaussian covariance on the coefficient side
+
+The Fourier integral on the real line gives the Gaussian with frequency $\sqrt{L}(t-s)$ and coefficient $(1-b)/(2\sqrt{\pi\nu})$. [NormalCovariance](../Windows/NormalCovariance.lean) proves this calculation and the positive short-test main term before averaging over characters. [Envelope](../Windows/Envelope.lean) uses one broader Gaussian to control all the tails. Its total squared-coefficient budget is $O_b(\sqrt{L})$. Restriction to $|z|\ge j$ gains a factor $e^{-2j}$.

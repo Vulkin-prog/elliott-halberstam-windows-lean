@@ -111,3 +111,6 @@ public import Windows.NormalPNT
 public import Windows.NormalChange
 public import Windows.NormalTail
 public import Windows.NormalAverage
+public import Windows.NormalCoeff
+public import Windows.NormalCovariance
+public import Windows.Envelope
