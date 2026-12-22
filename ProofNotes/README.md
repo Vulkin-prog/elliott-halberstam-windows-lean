@@ -1,6 +1,6 @@
-# Shorter windows and the prime conductor example
+# Supplementary proofs for the common window criterion
 
-These proofs extend the [first edition](https://doi.org/10.5281/zenodo.25484619) on the `proof-notes` branch. They are separate from the [29 statements at 4efb3b7](https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/blob/4efb3b705af54850a096b06076dcd656c5898155/WindowChallenge.lean). This branch changes neither the statement file nor its solutions.
+These proofs accompany and extend the [first edition](https://doi.org/10.5281/zenodo.25484619) on the `proof-notes` branch. They are separate from the [29 statements at 4efb3b7](https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/blob/4efb3b705af54850a096b06076dcd656c5898155/WindowChallenge.lean). This branch changes neither the statement file nor its solutions.
 
 ## Which conclusions change?
 
@@ -85,6 +85,16 @@ N_L \log Q / Q \longrightarrow 1/2.
 $
 
 The result uses Bombieri–Vinogradov at modulus one, the count of excluded moduli in §9 and the logarithmic weights of the primes on this interval. In particular there are eligible prime moduli at **every** sufficiently large scale. For every fixed $r\ge1$ and $0<\alpha<\theta<1$, `prime_witness` gives one such modulus and an admissible tuple of $2r$ distinct primitive characters, each of order greater than $\exp(L^\alpha)$. These conclusions are independent of Dirichlet GRH.
+
+## Reading §§1 and 2
+
+The following checks spell out consequences stated in the introductory discussion. They use the original half-width $T$.
+
+* [Normalisations](Normalisations.lean) differentiates the transform itself. At $1$ the derivative is $dL$, and at $1/2$ it is $-bL$. Adding $\log X$ gives $\log Y$ and $\log R$, respectively. Their difference is $\pi h L$. The second logarithmic derivative on the real axis is $L$ times the variance parameter of §3.
+* [Phases](Phases.lean) cancels the leading phase of (1.4) in a pair and proves that rotating the sums as in Theorem 2.2 preserves every balanced product, including for nonreal character values. Reversing all exponents of a relation preserves its conductor.
+* [Separation](Separation.lean) gives the limit of (2.5) divided by $\sqrt L$ at varying polynomially bounded heights. When $\sqrt L(t-s)\longrightarrow u$, the limit is $3(1-b)e^{-\nu u^2/4}/(16\zeta(2)^2\sqrt{\pi\nu})$. When $\sqrt L|t-s|\longrightarrow\infty$, it is zero. This describes a mixed second moment.
+* [AbsoluteLoss](AbsoluteLoss.lean) proves that the ratio of the absolute mass to $X^r$ eventually exceeds $K X^\delta L^D$ for every $\delta<r(1-2b)$, real $D$ and fixed $K>0$. This holds in the upper half of the band after all exclusions, uniformly for arbitrary choices of reduced classes and heights in the stated range.
+* [AbsolutePairs](AbsolutePairs.lean) embeds the surviving ordered pairs in the exact off-diagonal of Theorem 1.1. It deduces the lower bound of §1 over all conductors and proves that putting absolute values around the individual products makes the grid estimate false, even allowing the classes to depend on the height. This leaves the signed test open.
 
 ## Lean proofs
 

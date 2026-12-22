@@ -9,3 +9,8 @@ public import ProofNotes.PrimeBand
 public import ProofNotes.SharpCost
 public import ProofNotes.Sharpness
 public import ProofNotes.OptimalCost
+public import ProofNotes.Normalisations
+public import ProofNotes.Phases
+public import ProofNotes.Separation
+public import ProofNotes.AbsoluteLoss
+public import ProofNotes.AbsolutePairs

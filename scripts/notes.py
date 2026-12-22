@@ -33,6 +33,12 @@ def main():
         "middle_cost_iff":False, "strip_unit_iff":False, "middle_unit_iff":False,
         "strip_poly_iff":False, "middle_poly_iff":False, "strip_scale_iff":False,
         "middle_scale_iff":False,
+        "first_at":False, "second_at":False, "derivative_at_one":False,
+        "derivative_at_half":False, "distance_of_scales":False, "opposite_conductor":False,
+        "cancelled_pair":False, "cancelled_tuple":False, "normalized_error":False,
+        "gaussian_limit":False, "separated_limit":False, "exponent_identity":False,
+        "absolute_loss":False, "no_absolute_test":False, "upper_pairs":False,
+        "absolute_pairs":False, "no_absolute_pairs":False,
     }
     names = {"EHWindow.Short."+n: b for n,b in targets.items()}
     text = (ROOT / 'scripts/DependencyAudit.lean').read_text()
