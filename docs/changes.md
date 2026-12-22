@@ -171,3 +171,23 @@ The square of the short test has length at most $Q^2$. [ShortFourth](../Windows/
 [ImpliedConstants](../Windows/ImpliedConstants.lean) and [Printed](../Windows/Printed.lean) restore explicit existential constants for each positive pair of exponents, with the height chosen after the constant. The change to a coefficient of one in the proofs is justified by asking for one more power.
 
 [Supremum](../Windows/Supremum.lean) proves that a bound uniform in independently chosen upper endpoints is equivalent to the same bound on the sum of the actual suprema. Section 1 uses the supremum. The word “maximum” in §5 should be read in this sense. For example, at conductor one and $x=2$, the magnitudes for $u<2$ approach 2 while at 2 the value is $2-\log 2$. The distinction does not change the estimate.
+
+## Sharpness of the strip estimate in §13
+
+The lower bounds in the paper have converses for the analytic class of Proposition 13.1. This supplement does not assert that a family at the limiting width has the Mellin estimates needed for Theorems 1.1 and 2.1.
+
+At a fixed half-width $T>0$, put a logarithmic ceiling $c_j+p_j$ on edge $j$, with ceiling $c_j$ when $|u|\ge T$ and $p_j\ge0$. [Extremal](../Windows/Extremal.lean) proves that the least upper bound of $|G(1/2)|$ for bounded holomorphic functions continuous up to the edges is
+
+$$
+\exp\left(\frac{c_0+c_1+p_0+p_1}{2}-(p_0+p_1)\frac{2}{\pi}\arctan(e^{-\pi T})\right).
+$$
+
+For the lower approximation, [InnerArc](../Windows/InnerArc.lean) shrinks the two intervals to $[-U,U]$, $0<U<T$, before moving the logarithms. A constant subtraction makes the leakage nonpositive on the other edge and on the two tails. Sending the displacement to zero, then $U$ up to $T$, gives the value above as a supremum. Attainment is unnecessary.
+
+In particular, for left tail $X^{b-a}$, $a\ge0$, and right tail $X^{-1}$, the necessary and sufficient condition on a prescribed family of half-widths is
+
+$$
+\liminf_{X\to\infty} T_X \ge \pi^{-1}\log\cot\!\left(\frac{\pi b}{4(1+a)}\right).
+$$
+
+The sufficiency proof enforces the exact ceilings $X^b,1$ on the edges, including the stated gains on both tails. At the centre, a factor $e^{-1}$ below the supremum suffices. For fixed width at the threshold the central value may have modulus as close to one as desired. The choices $a=0$ and $a=b+1$ settle both lower bounds in §13. No priority claim is made.

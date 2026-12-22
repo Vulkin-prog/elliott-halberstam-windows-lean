@@ -18,6 +18,6 @@ A reduction counts as partial until every input has been proved in Lean.
 | 10.1 | Asymptotic large sieve on primes | [Proved](../Windows/AsymptoticSieve.lean) · `Sieve.theorem_10_1`, with `Sieve.bilinear_als` for distinct inputs |
 | 11.1 | Compression onto blocks | [Proved](../Windows/Compression.lean) · `Sieve.lemma_11_1` |
 | 11.2 | Projection of prime-supported vectors | [Proved](../Windows/SieveLevel.lean) · `Sieve.lemma_11_2` |
-| 13.1 | Necessary half-width under boundary bounds | [Proved](../Windows/Width.lean) · `necessary_half_width` |
+| 13.1 | Necessary half-width under boundary bounds | [Proved](../Windows/Width.lean) · `necessary_half_width` · [converse for the strip class](../Windows/Extremal.lean) · `optimal_width` |
 
 [Scales.lean](../Windows/Scales.lean) contains (1.1), (1.2) for the transform, the finite grid, the two normalisations and the limit of the level.

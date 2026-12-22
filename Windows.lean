@@ -139,3 +139,5 @@ public import Windows.TupleMass
 public import Windows.ImpliedConstants
 public import Windows.Supremum
 public import Windows.Printed
+public import Windows.InnerArc
+public import Windows.Extremal
