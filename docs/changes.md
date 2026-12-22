@@ -93,3 +93,9 @@ The finite Fourier argument applies to the character group of a finite commutati
 The proof of `exceptional_sum` uses no prime Euler product. If $n=d^2m$ with $m$ squarefree and $c=(\log 2)/4$, then $e^{c\Omega(n)}\le\sqrt d\,\tau(m)$. Hence the harmonic sum of this exponential weight up to $X$ is at most $\zeta(3/2)(1+\log X)^2$. The weight and its logarithmic exponent differ from the Mertens estimate in §9.1. Both give the required saving for every fixed power of $L$. The shift $p-1$ is handled by a witness for each bad modulus and the exact identity
 $\Omega(\varphi(q))+\omega(q)=\Omega(q)+\sum_{p\mid q}\Omega(p-1)$.
 A second application of Cauchy's inequality gives the negligible primitive moment.
+
+## Theorem 2.1. Range of exponents
+
+`cost_exponential` gives any fixed exponential coefficient strictly below $1/2$ in place of $1/3$, absorbing any fixed power of the divisor count in the estimate. On the proved critical line we have the pointwise bound $V_q \ll_b \sqrt q L$ throughout the height range. This cancels the inverse square root of the modulus directly, avoiding a dyadic summation.
+
+The equivalence itself holds for **all** $0<\alpha<\theta$ and each fixed positive integer $r$. The restriction $\theta<1$ in the paper guarantees that the conductor cutoff grows and removes repetitions and characters of small order. When $\theta\ge1$ the cutoff on the retained range is below one and the test keeps all primitive tuples. Theorems `many_sufficient` and `many_sequence` also cover the maximum over sharp endpoints and the sequence version. `many_often` only requires such tests arbitrarily close to zero.

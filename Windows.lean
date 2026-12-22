@@ -59,3 +59,6 @@ public import Windows.Tuples
 public import Windows.Omega
 public import Windows.OmegaTail
 public import Windows.Exceptional
+public import Windows.Cost
+public import Windows.ExclusionError
+public import Windows.ManyCriterion
