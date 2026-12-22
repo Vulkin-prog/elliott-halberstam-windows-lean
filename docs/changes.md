@@ -1,6 +1,6 @@
 # Changes of proof and scope
 
-The reference is [version 1](https://doi.org/10.5281/zenodo.25484619). This file records mathematical changes and identifies inputs still needed.
+The reference is [version 1](https://doi.org/10.5281/zenodo.25484619). This file records differences from the printed arguments and refinements obtained in Lean.
 
 ## Scales
 
@@ -205,3 +205,7 @@ The sufficiency proof enforces the exact ceilings $X^b,1$ on the edges, includin
 [Distinct](../Windows/Distinct.lean) checks that for $\theta<1$ and all sufficiently large $L$, no character can occur twice or have order at most $\exp(L^\alpha)$. For $\theta\ge1$ the cutoff can fall below one, so this conclusion should not be inferred from the wider range of the formal equivalence.
 
 [Fibres](../Windows/Fibres.lean) gives an additional proof of the direct count in §12, using the number of choices in a fibre. If $0<\alpha<\theta$, $c<1$ and $r\ge1$, then at every regular $q\ge3$ the number of tuples removed by relations is at most $q^{2r-2} X\exp(-c L^\theta)$ for sufficiently large $L$. At a retained prime conductor there are initially $(q-2)^{2r}$ primitive tuples. Between $q^{2r}/2^{2r+1}$ and $q^{2r}$ survive, covering the pair example at the end of §13.
+
+## §3. Recovering the Mellin transform
+
+[MellinIdentity](../Windows/MellinIdentity.lean) checks both directions of (3.3) and the display immediately following it. The inverse transform is independent of the vertical line. For the forward direction, one can move $1/50$ in either direction at every $\sigma \in [-1/25,1+1/100]$. This gives an integrable exponential majorant for the logarithmic profile on that line. Fourier inversion then gives the stated Mellin transform of $W_t$, including the two endpoints. Nonvanishing of the right side rules out a divergent integral under Lean's integral convention.
