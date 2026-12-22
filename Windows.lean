@@ -86,3 +86,7 @@ public import Windows.ChangeDivisor
 public import Windows.Slope
 public import Windows.ShortBounds
 public import Windows.Compression
+public import Windows.Ladder
+public import Windows.CompressionSteps
+public import Windows.Telescope
+public import Windows.InitialLevel
