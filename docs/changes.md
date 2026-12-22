@@ -129,3 +129,9 @@ The admissible starting point $P=\lceil 2+2N/Q\rceil$ allows a direct recursion.
 ## Diagonal average (10.2)
 
 [QuadCount](../Windows/QuadCount.lean) starts with the exact sum of the integers and applies the same estimate twice, first to the totient and then to the number of primitive characters. Each application of Möbius inversion divides the main term by $\zeta(2)$ and costs at most one logarithm. The inverse zeta factor follows from Mathlib's L-series identity with a separate elementary bound on the tail. For every $Q\ge2$, [BandCount](../Windows/BandCount.lean) gives an explicit error $1/p+10(1+\log Q)^2/Q$ after division by $Q^2$.
+
+## §12. Summation over primes
+
+The proof of [NormalPNT](../Windows/NormalPNT.lean) treats every pair of real endpoints in $[R X^{-1/10000},R X^{1/10000}]$. The interval is open on the left and closed on the right. After one logarithm is removed, Abel summation and continuous integration by parts compare the remaining oscillating Gaussian weight with its integral. The estimate for $\psi(x)-x$ comes from the conductor-one case of the same checked input as in §4. The estimate for $\psi-\vartheta$ is in Mathlib.
+
+After the exact change of variable, the first absolute moment of a Gaussian bounds both the linear term in $z$ and the cost of extending the integral to the real line. [NormalAverage](../Windows/NormalAverage.lean) gives a uniform bounded error for all polynomially bounded frequencies and also evaluates the short integral on $(-2,-1]$. The endpoint convention on this auxiliary test differs from the open interval in the paper. It has no effect on the limiting integral.

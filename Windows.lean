@@ -102,3 +102,12 @@ public import Windows.AsymptoticSieve
 public import Windows.ZetaTwo
 public import Windows.QuadCount
 public import Windows.BandCount
+public import Windows.MassScales
+public import Windows.MassMargins
+public import Windows.AbelComparison
+public import Windows.PrimeEstimate
+public import Windows.NormalWeight
+public import Windows.NormalPNT
+public import Windows.NormalChange
+public import Windows.NormalTail
+public import Windows.NormalAverage
