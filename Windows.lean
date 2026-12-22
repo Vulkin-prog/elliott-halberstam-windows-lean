@@ -136,3 +136,6 @@ public import Windows.ZeroCount
 public import Windows.RichModuli
 public import Windows.TupleCount
 public import Windows.TupleMass
+public import Windows.ImpliedConstants
+public import Windows.Supremum
+public import Windows.Printed

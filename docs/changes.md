@@ -165,3 +165,9 @@ The square of the short test has length at most $Q^2$. [ShortFourth](../Windows/
 [RichModuli](../Windows/RichModuli.lean) removes the exceptional moduli and keeps at least $aQ/2$ moduli with at least $aQ/4$ large values each. In [TupleCount](../Windows/TupleCount.lean) the constant coefficient 1 in Lemma 8.1 counts the entire forbidden union. The bound $q^{2r-1}\sqrt X$ for large $L$ suffices, since $\sqrt X=o(Q)$. This uses the same cost estimate as the signed sum and gives a weaker intermediate bound than the direct fibre count in the paper. At least $(a/4)^{2r}Q^{2r}/2$ ordered tuples of large values survive at each of these moduli.
 
 [TupleMass](../Windows/TupleMass.lean) proves the stated lower bound with constant $(a/2)(a/4)^{2r}a^{2r}/2$. For $r=1$ the unrestricted pair sum is bounded by the energy after division by the totient. This also handles the upper bound without assumptions on the exclusion parameters.
+
+## Implied constants and the endpoint supremum
+
+[ImpliedConstants](../Windows/ImpliedConstants.lean) and [Printed](../Windows/Printed.lean) restore explicit existential constants for each positive pair of exponents, with the height chosen after the constant. The change to a coefficient of one in the proofs is justified by asking for one more power.
+
+[Supremum](../Windows/Supremum.lean) proves that a bound uniform in independently chosen upper endpoints is equivalent to the same bound on the sum of the actual suprema. Section 1 uses the supremum. The word “maximum” in §5 should be read in this sense. For example, at conductor one and $x=2$, the magnitudes for $u<2$ approach 2 while at 2 the value is $2-\log 2$. The distinction does not change the estimate.
