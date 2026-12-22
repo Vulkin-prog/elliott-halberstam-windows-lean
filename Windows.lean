@@ -130,3 +130,6 @@ public import Windows.LongSlabs
 public import Windows.Rotated
 public import Windows.ZeroApprox
 public import Windows.Covariance
+public import Windows.ShortFourth
+public import Windows.LargeValues
+public import Windows.ZeroCount

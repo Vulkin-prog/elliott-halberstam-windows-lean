@@ -153,3 +153,9 @@ For $j=0,\ldots,L$, take the primes in the central interval satisfying $z_p\le j
 ## §12. Transfer to the zero sums
 
 For $X^{1.3}<n\le X^{1000}$ we split at the integer values of $\log n$. The profile on the line one and the ordinary large sieve give exponential savings even after summing the norms trivially over $O(L)$ sets. Together with [Rotated](../Windows/Rotated.lean) this gives a mean square error $O_b(1/L)$ between the finite Gaussian sum and $-e^{-ibLt}Z_\chi(t)$, after division by $Q^2$. The full covariance follows by Cauchy's inequality. [Covariance](../Windows/Covariance.lean) checks the constant $3(1-b)/(16\zeta(2)^2\sqrt{\pi\nu})$, the exponent $-\nu L(t-s)^2/4$ and the short-test correlation. The constants in the final errors can be fixed before the height exponent $B$. The threshold for $L$ can still depend on $B$.
+
+## §12. Counting the large values directly
+
+The square of the short test has length at most $Q^2$. [ShortFourth](../Windows/ShortFourth.lean) uses the product expansion from the pinned library with the sharper multiplicity of at most two ordered prime pairs. This gives a fourth-moment constant of 64 times the square of the coefficient budget.
+
+[LargeValues](../Windows/LargeValues.lean) splits the mixed moment at $aL^{1/4}$. The small values contribute at most $a\sqrt C Q^2\sqrt L$ by Cauchy's inequality. On the remaining set, two applications of the same inequality bound the fourth power of the contribution in terms of its cardinality. This gives the positive proportion directly, with no interpolation step. [ZeroCount](../Windows/ZeroCount.lean) takes the same positive constant in both inequalities before fixing $B$.
