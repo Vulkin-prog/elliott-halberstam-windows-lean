@@ -199,3 +199,9 @@ The sufficiency proof enforces the exact ceilings $X^b,1$ on the edges, includin
 [Lengths](../Windows/Lengths.lean) evaluates the constant terms after subtracting $\log(1/b)/\pi$ from the half-widths. The limit for $T$ in (1.1) is $\log(16)/\pi$. For the two lower bounds of §13 the limits are $\log(4/\pi)/\pi$ and $\log(8/\pi)/\pi$.
 
 [Example](../Windows/Example.lean) checks the decimal claims in §1 by rational bounds for $\pi$ and Taylor estimates. At $b=1/100$ the half-width is below $2.35$, the exponent $d$ lies between $0.005747$ and $0.005748$, and the limiting level is strictly between $0.984342$ and $0.984343$. The conclusion at level $0.98434$ requires the signed pair estimate at this $b$.
+
+## The exclusions at each conductor
+
+[Distinct](../Windows/Distinct.lean) checks that for $\theta<1$ and all sufficiently large $L$, no character can occur twice or have order at most $\exp(L^\alpha)$. For $\theta\ge1$ the cutoff can fall below one, so this conclusion should not be inferred from the wider range of the formal equivalence.
+
+[Fibres](../Windows/Fibres.lean) gives an additional proof of the direct count in §12, using the number of choices in a fibre. If $0<\alpha<\theta$, $c<1$ and $r\ge1$, then at every regular $q\ge3$ the number of tuples removed by relations is at most $q^{2r-2} X\exp(-c L^\theta)$ for sufficiently large $L$. At a retained prime conductor there are initially $(q-2)^{2r}$ primitive tuples. Between $q^{2r}/2^{2r+1}$ and $q^{2r}$ survive, covering the pair example at the end of §13.

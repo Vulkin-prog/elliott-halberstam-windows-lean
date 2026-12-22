@@ -144,3 +144,5 @@ public import Windows.Extremal
 public import Windows.Lengths
 public import Windows.CriticalFormula
 public import Windows.Example
+public import Windows.Distinct
+public import Windows.Fibres
