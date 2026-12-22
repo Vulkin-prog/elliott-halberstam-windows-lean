@@ -83,3 +83,7 @@ The converse admits a finite argument at **one scale**. Take L = ⌊log x/(1+d)�
 ## §8. One or several cosets
 
 The finite Fourier argument applies to the character group of a finite commutative monoid, with the size of its group of units in the depth bound. This includes the abelian group in the statement and directly handles `ZMod q`. For a single coset, `one_coset` uses no combinatorial factor. For unions, `coset_union_induct` proves bounds for the covered and uncovered parts simultaneously, by Pascal's identity and divisibility of the orders at proper intersections. The covered part never needs a bound on the ambient group. This also covers the empty family and duplicate cosets may be discarded by monotonicity of the binomial sum.
+
+## §9. Character relations
+
+`PowerKernel` bounds the fibres of all nonzero signed powers through the structure theorem for finite abelian groups. `Relations.free_iff` (declaration `EHWindow.free_iff`) identifies the complement of the union with the strict conductor tests. `Slots r` uses two ordered copies of `Fin r`. Primitivity is imposed by zeroing the coefficients, which accounts for tuples with any imprimitive entry even when the forbidden family is empty. `excluded_max` controls the difference of the two maxima with the exact finite cost before any asymptotic simplification.

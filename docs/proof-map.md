@@ -6,7 +6,7 @@ A reduction counts as partial until every input has been proved in Lean.
 | Source | Statement | Status |
 |---|---|---|
 | 1.1 | Pair criterion, including the sequence of levels | [Proved](../Windows/PairCriterion.lean) · `theorem_1_1`, `pairs_sequence`, `pair_sufficient` |
-| 2.1 | Criterion with conductor exclusions and even moments | Open |
+| 2.1 | Criterion with conductor exclusions and even moments | Partial · [exact conductor exclusions and the local error](../Windows/Tuples.lean) · `free_iff`, `excluded_max` |
 | 2.2 | Covariance, large values and absolute mass | Open |
 | 3.1 | Three Mellin profiles and normal approximation | [Proved](../Windows/Profiles.lean) · `lemma_3_1` |
 | 4.1 | Weighted progression estimates | [Proved](../Windows/Forward.lean) · `proposition_4_1`, including the unconditional range |

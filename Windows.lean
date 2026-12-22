@@ -53,3 +53,6 @@ public import Windows.Dual
 public import Windows.Cosets
 public import Windows.FourierCoset
 public import Windows.CosetUnion
+public import Windows.PowerKernel
+public import Windows.Relations
+public import Windows.Tuples
