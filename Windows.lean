@@ -67,3 +67,8 @@ public import Windows.Tones
 public import Windows.Segments
 public import Windows.Gram
 public import Windows.Projection
+public import Windows.SmoothWeight
+public import Windows.RoughWeight
+public import Windows.Packing
+public import Windows.LocalSieve
+public import Windows.SieveLevel

@@ -103,3 +103,9 @@ The equivalence itself holds for **all** $0<\alpha<\theta$ and each fixed positi
 ## §11. Projection and complete periods
 
 `Projection.project` (declaration `EHWindow.Sieve.project`) uses the Hilbert space orthogonal projection on each block. Orthogonality to each rational phase implies cancellation on every residue class with a permitted modulus. The nested argument uses the orthogonality of the finer residual on coarser blocks. A complete period of a nonconstant rational phase sums to zero. This bounds the Gram error by the product of the number of frequencies and the square of the maximum denominator, including on translated blocks.
+
+## Lemma 11.2. An alternate local sieve
+
+On the rough squarefree denominators we use $\mu(r)/r$ instead of $\mu(r)/\varphi(r)$. At primes above $Z$ the resulting multiplier is $W=\sum 1/r$ over these denominators. Its squared coefficient mass is at most $W$. The lower bound for $W$ follows from the squarefree decomposition, splitting off the small prime factors, and a first logarithmic moment estimate for the smooth part. In particular no asymptotic formula for a prime product is needed.
+
+After shifting, the frequencies remain distinct modulo one. A complete-period Gram bound suffices since $2(DZ)^4\le H$ in the parameter range. The proof makes the constant $2400\,\zeta(2)$ explicit and works for any integral scale $P$ and compatible block lengths, without a dyadic restriction.
