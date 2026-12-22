@@ -126,3 +126,7 @@ public import Windows.ExactCoeff
 public import Windows.MangoldtMass
 public import Windows.Trim
 public import Windows.BufferEnergy
+public import Windows.LongSlabs
+public import Windows.Rotated
+public import Windows.ZeroApprox
+public import Windows.Covariance
