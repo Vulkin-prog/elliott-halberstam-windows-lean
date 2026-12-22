@@ -27,6 +27,12 @@ def main():
         "many_strip_iff":False, "strip_fixed_tests":False, "strip_tuples":False,
         "strip_tuples_along":False, "Stable.compare":False, "Stable.covariance":False,
         "Stable.mass_lower":False, "Stable.mass_upper":False, "strip_theorem_2_2":False,
+        "shifted":False, "rate_pos":False, "rate_cont":False,
+        "right_worst":False, "middle_worst":False, "right_crossing":False,
+        "middle_crossing":False, "cost_bound_iff":False, "strip_cost_iff":False,
+        "middle_cost_iff":False, "strip_unit_iff":False, "middle_unit_iff":False,
+        "strip_poly_iff":False, "middle_poly_iff":False, "strip_scale_iff":False,
+        "middle_scale_iff":False,
     }
     names = {"EHWindow.Short."+n: b for n,b in targets.items()}
     text = (ROOT / 'scripts/DependencyAudit.lean').read_text()

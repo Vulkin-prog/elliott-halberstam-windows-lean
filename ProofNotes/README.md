@@ -53,6 +53,27 @@ There are stronger **error estimates** available with the proved location of zer
 
 Proposition 13.1 concerns a uniform bound for $F$ itself at and beyond the cutoff. Here it is enough to bound $X^{\rho-1/2}F(\rho-it)$ at discarded zeros. In particular the line result imposes no small-tail condition on either boundary. It gives no claim of optimality for the zero criterion.
 
+## Exact cost of discarding one point
+
+Fix $0\le H<U$, $L\ge1$ and a height $t$. For $H<|\Im \rho-t|\le U$ consider the inequality
+
+$$
+\big|X^{\rho-1/2} F(\rho-it)\big| \le M X^{b-1/2}.
+$$
+
+Over all points of the open strip, or all points of its central line, respectively, the least possible $M$ is $R(H)^L$ with
+
+$$
+R_{\rm strip}(H)=\frac{e^{1-b}}{\sqrt{1+h^2\sinh^2(\pi H)}},
+\qquad R_{\rm line}(H)=\frac{e^{(1-b)/2}}{1+h\cosh(\pi H)}.
+$$
+
+In the strip the worst value is approached by taking $\Re\rho=1-\delta$ and $\Im\rho=t+H+\delta$ as $\delta\downarrow0$. This limit matters because the new endpoints are retained and $\Re\rho=1$ lies outside the open strip. On the line we take $\Re\rho=1/2$ and the same ordinates. These limits work with any strict outer margin $U-H>0$.
+
+Thus a multiplier of one is possible exactly when $H$ is at least the corresponding half-width above. For fixed $H$ the same condition is necessary even if one allows $CL^k$ for some fixed $C>0$ and $k\in\mathbb N$, for all sufficiently large $L$, with arbitrary varying centres. Indeed an exponential of base greater than one outgrows every such polynomial. For a varying $H$ and a specified real $A$, the exact test at each $L$ is $L\log R(H)\le \log C+A\log L$.
+
+These statements concern the cost of the kernel on a continuum. They imply no lower bound for the cost on the actual zeros, where location, sparsity and cancellation may help. All the sharpness proofs here, including the test on the central line, concern points and use no theorem on the location of zeros.
+
 ## Prime conductors in the example of §13
 
 Let $N_L$ count primes in $(Q/2,Q]$ that pass the conductor restrictions of Theorem 2.1. In [PrimeBand](PrimeBand.lean) we prove the following estimates for every fixed admissible $b$.
@@ -70,6 +91,7 @@ The result uses Bombieri–Vinogradov at modulus one, the count of excluded modu
 * [Radii](Radii.lean), [Truncation](Truncation.lean) and [Nested](Nested.lean) give the strict ordering, exact kernel identity and per-character estimate. `stable_edge` is independent of `New.grh`.
 * [Change](Change.lean), [Powers](Powers.lean) and [Energy](Energy.lean) control the class sum, complete even powers and diagonal.
 * [Pairs](Pairs.lean) proves `strip_pairs` and `strip_pairs_along` independently of `New.grh`. The corresponding line result `pairs_line` uses that theorem.
+* [SharpCost](SharpCost.lean), [Sharpness](Sharpness.lean) and [OptimalCost](OptimalCost.lean) compute the least multiplier, test polynomial losses and treat real exponents.
 * [Decimal](Decimal.lean) and [Savings](Savings.lean) prove the numerical intervals and both limits.
 * [Even](Even.lean) proves `strip_tuples`, `strip_tuples_along` and `strip_fixed_tests`. [Removal](Removal.lean) is a coefficient-independent form of the deletion estimate.
 * [Covariance](Covariance.lean) and [Mass](Mass.lean) give `strip_theorem_2_2` without a zero location input. The wider range of radii in `theorem_2_2` uses `New.grh` through `stable_line`.

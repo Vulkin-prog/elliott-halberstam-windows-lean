@@ -6,3 +6,6 @@ public import ProofNotes.Decimal
 public import ProofNotes.Even
 public import ProofNotes.Mass
 public import ProofNotes.PrimeBand
+public import ProofNotes.SharpCost
+public import ProofNotes.Sharpness
+public import ProofNotes.OptimalCost
