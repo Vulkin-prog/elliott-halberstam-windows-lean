@@ -114,3 +114,9 @@ public import Windows.NormalAverage
 public import Windows.NormalCoeff
 public import Windows.NormalCovariance
 public import Windows.Envelope
+public import Windows.Controlled
+public import Windows.SieveSteps
+public import Windows.CostAtHeight
+public import Windows.HeightTelescope
+public import Windows.AverageDiagonal
+public import Windows.PrimeProfiles

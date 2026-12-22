@@ -139,3 +139,9 @@ After the exact change of variable, the first absolute moment of a Gaussian boun
 ## §12. Gaussian covariance on the coefficient side
 
 The Fourier integral on the real line gives the Gaussian with frequency $\sqrt{L}(t-s)$ and coefficient $(1-b)/(2\sqrt{\pi\nu})$. [NormalCovariance](../Windows/NormalCovariance.lean) proves this calculation and the positive short-test main term before averaging over characters. [Envelope](../Windows/Envelope.lean) uses one broader Gaussian to control all the tails. Its total squared-coefficient budget is $O_b(\sqrt{L})$. Restriction to $|z|\ge j$ gains a factor $e^{-2j}$.
+
+## §12. Summing only one sequence of errors
+
+For $j=0,\ldots,L$, take the primes in the central interval satisfying $z_p\le j$. The initial segment ends at $R$. At the next step the change of a bilinear form is the sum of two bilinear forms, each involving one input supported on the newly added segment. The envelope gains $e^{-j}$ on that input. The large sieve costs $O_b((j+4)/\sqrt{L})$ and the two norms together cost $O_b(\sqrt{L})$ before that gain. [HeightTelescope](../Windows/HeightTelescope.lean) sums the increments by $2(j+5)e^{-j}$. This replaces the double sum over pairs of bands in §12.
+
+[AverageDiagonal](../Windows/AverageDiagonal.lean) then replaces the diagonal by its density. [PrimeProfiles](../Windows/PrimeProfiles.lean) proves both averaged correlations for the Gaussian sums, uniformly for the full range of heights and with no grid restriction.
