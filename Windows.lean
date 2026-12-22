@@ -120,3 +120,9 @@ public import Windows.CostAtHeight
 public import Windows.HeightTelescope
 public import Windows.AverageDiagonal
 public import Windows.PrimeProfiles
+public import Windows.BandSieve
+public import Windows.BandEnergy
+public import Windows.ExactCoeff
+public import Windows.MangoldtMass
+public import Windows.Trim
+public import Windows.BufferEnergy
