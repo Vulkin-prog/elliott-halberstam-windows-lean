@@ -13,3 +13,5 @@ public import Direct.Mean
 public import Direct.High
 public import Direct.Diagonal
 public import Direct.Pairs
+public import Direct.Exclusion
+public import Direct.Tuples

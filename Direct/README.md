@@ -40,6 +40,10 @@ The compiled proof of `lemma_6_1` does not refer to `New.grh`. It uses `ErdosGRH
   $\sum_{\sqrt X<q\le Q}\frac{V_2(q)}{q\varphi(q)}\le L^4$
   for sufficiently large $L$, where $V_2(q)=\sum_{\chi}^*|Z_\chi(t)|^2$. Multiplication by $Q$ gives every required logarithmic saving. [Diagonal](Diagonal.lean) completes the argument for any subfamily.
 
+## Theorem 2.1
+
+[Exclusion](Exclusion.lean) keeps $1+V_2(q)/q$ inside the sum. The elementary inequality $\sqrt{V_2(q)}\le \sqrt q\,(1+V_2(q)/q)$ suffices. On the retained moduli the sum of these factors with weights $1/\varphi(q)$ is at most $L^5$ eventually, by [High](High.lean) and the elementary totient sum. The exponentially small combinatorial cost absorbs this loss. The argument avoids a second use of Cauchy–Schwarz. [Tuples](Tuples.lean) combines the result with the estimate for exceptional moduli and the low range. It proves all the signed equivalences and the fixed-level implication.
+
 ## Running the checks
 
 From the repository root with Lean and Mathlib 4.37.1 run

@@ -13,6 +13,7 @@ TARGETS = [
     "weighted_sieve", "stair_sum", "cut_measure", "cut_error", "dyadic_second_moment",
     "imprimitive_formula", "max_transfer", "primitive_bound", "lemma_7_1", "transfer_close", "weighted_iff_primitive", "zeta_gap", "Z_one", "weighted_one", "weighted_iff_discrete",
     "max_of_BV", "max_below_half", "point_below_half", "maximal_one", "proposition_4_1", "weighted_low", "proposition_5_1", "primitive_parseval", "high_energy", "diagonal_saves", "pair_iff_primitive", "weighted_forward", "weighted_reverse", "even_moment", "theorem_1_1", "pair_criterion", "pair_sequence", "pairs_often", "pair_sufficient", "eh_maximal",
+    "sqrt_cost", "penalty_sum", "exclude_uniform", "exclusion_equiv", "retained_primitive", "pair_iff_many", "theorem_2_1", "tuple_criterion", "tuple_sequence", "fixed_tests",
 ]
 
 def run(*cmd):
