@@ -14,3 +14,6 @@ public import ProofNotes.Phases
 public import ProofNotes.Separation
 public import ProofNotes.AbsoluteLoss
 public import ProofNotes.AbsolutePairs
+public import ProofNotes.Endpoints
+public import ProofNotes.FirstJump
+public import ProofNotes.Rounding

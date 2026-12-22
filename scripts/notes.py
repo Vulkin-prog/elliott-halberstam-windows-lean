@@ -39,6 +39,11 @@ def main():
         "gaussian_limit":False, "separated_limit":False, "exponent_identity":False,
         "absolute_loss":False, "no_absolute_test":False, "upper_pairs":False,
         "absolute_pairs":False, "no_absolute_pairs":False,
+        "affine_piece":False, "lastValue_le":False, "finite_endpoints":False,
+        "attaining_endpoint":False, "attained_iff":False, "initial_error":False,
+        "first_jump":False, "jump_gap":False, "supremum_not_attained":False,
+        "example_two":False, "first_return":False, "discrete_le_sup":False,
+        "rounding":False, "rounding_sum":False, "integer_iff":False,
     }
     names = {"EHWindow.Short."+n: b for n,b in targets.items()}
     text = (ROOT / 'scripts/DependencyAudit.lean').read_text()

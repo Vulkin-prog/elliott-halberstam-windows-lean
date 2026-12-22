@@ -96,6 +96,23 @@ The following checks spell out consequences stated in the introductory discussio
 * [AbsoluteLoss](AbsoluteLoss.lean) proves that the ratio of the absolute mass to $X^r$ eventually exceeds $K X^\delta L^D$ for every $\delta<r(1-2b)$, real $D$ and fixed $K>0$. This holds in the upper half of the band after all exclusions, uniformly for arbitrary choices of reduced classes and heights in the stated range.
 * [AbsolutePairs](AbsolutePairs.lean) embeds the surviving ordered pairs in the exact off-diagonal of Theorem 1.1. It deduces the lower bound of §1 over all conductors and proves that putting absolute values around the individual products makes the grid estimate false, even allowing the classes to depend on the height. This leaves the signed test open.
 
+## Real or integer endpoints in §5
+
+For $x\ge0$ and positive $q$, let $S(x,q)$ be the supremum of $|\Delta(y;q,a)|$ over $0\le y\le x$ and all reduced classes. Here $y$ ranges over the reals. Write $M(x,q)$ for the maximum over integers in the same interval. Both have finite formulas.
+
+On $k\le y<k+1$ one has $\Delta(y;q,a)=\Delta(k;q,a)-(y-k)/\varphi(q)$. Put $v_k=\min(x,k+1)$. Then
+
+$$
+S(x,q)=\max_{0\le k\le\lfloor x\rfloor}\max_a
+\max\left(\Delta(k;q,a),\frac{v_k-k}{\varphi(q)}-\Delta(k;q,a)\right).
+$$
+
+The second term comes from a left limit when $v_k=k+1$. [Endpoints](Endpoints.lean) gives this identity in the form of a finite test for $S(x,q)\le C$. If the supremum is attained, it is attained at an integer or at $x$. Both conclusions use the same reduced classes as the main criterion.
+
+[FirstJump](FirstJump.lean) proves that $S(x,1)=2$ for $2\le x<2+\log 2$, and no real endpoint attains this value. Indeed the error equals $-y$ before $2$ and $\log 2-y$ from $2$ up to $3$, excluding $3$. At $x=2+\log 2$ the value $2$ is attained again.
+
+[Rounding](Rounding.lean) shows $M(x,q)\le S(x,q)\le M(x,q)+1/\varphi(q)$. The upper bound follows by taking $k=\lfloor y\rfloor$. On every subset of the moduli up to $U\ge1$ this changes the sum by at most $(1+\log U)^2$. Thus the estimate of Proposition 5.1 is equivalent to its integer version, even though a greatest value over all real endpoints may fail to exist. The comparison works for every fixed nonnegative level.
+
 ## Lean proofs
 
 * [Radii](Radii.lean), [Truncation](Truncation.lean) and [Nested](Nested.lean) give the strict ordering, exact kernel identity and per-character estimate. `stable_edge` is independent of `New.grh`.
