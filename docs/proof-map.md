@@ -7,7 +7,7 @@ A reduction counts as partial until every input has been proved in Lean.
 |---|---|---|
 | 1.1 | Pair criterion, including the sequence of levels | [Proved](../Windows/PairCriterion.lean) · `theorem_1_1`, `pairs_sequence`, `pair_sufficient` |
 | 2.1 | Criterion with conductor exclusions and even moments | [Proved](../Windows/ManyCriterion.lean) · `theorem_2_1`, `many_sequence`, `many_sufficient` |
-| 2.2 | Covariance, large values and absolute mass | Partial · [Covariance](../Windows/Covariance.lean) and [large values](../Windows/ZeroCount.lean) proved · `Mix.covariance`, `Mix.positive_proportion` · absolute products pending |
+| 2.2 | Covariance, large values and absolute mass | [Proved](../Windows/TupleMass.lean) · `Mix.theorem_2_2`, including [covariance](../Windows/Covariance.lean) and [large values](../Windows/ZeroCount.lean) |
 | 3.1 | Three Mellin profiles and normal approximation | [Proved](../Windows/Profiles.lean) · `lemma_3_1` |
 | 4.1 | Weighted progression estimates | [Proved](../Windows/Forward.lean) · `proposition_4_1`, including the unconditional range |
 | 5.1 | Passage back to sharp intervals | [Proved](../Windows/Reverse.lean) · `proposition_5_1` with arbitrary endpoints per modulus |

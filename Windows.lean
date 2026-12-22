@@ -133,3 +133,6 @@ public import Windows.Covariance
 public import Windows.ShortFourth
 public import Windows.LargeValues
 public import Windows.ZeroCount
+public import Windows.RichModuli
+public import Windows.TupleCount
+public import Windows.TupleMass

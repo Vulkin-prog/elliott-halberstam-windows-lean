@@ -159,3 +159,9 @@ For $X^{1.3}<n\le X^{1000}$ we split at the integer values of $\log n$. The prof
 The square of the short test has length at most $Q^2$. [ShortFourth](../Windows/ShortFourth.lean) uses the product expansion from the pinned library with the sharper multiplicity of at most two ordered prime pairs. This gives a fourth-moment constant of 64 times the square of the coefficient budget.
 
 [LargeValues](../Windows/LargeValues.lean) splits the mixed moment at $aL^{1/4}$. The small values contribute at most $a\sqrt C Q^2\sqrt L$ by Cauchy's inequality. On the remaining set, two applications of the same inequality bound the fourth power of the contribution in terms of its cardinality. This gives the positive proportion directly, with no interpolation step. [ZeroCount](../Windows/ZeroCount.lean) takes the same positive constant in both inequalities before fixing $B$.
+
+## Theorem 2.2. Products that survive
+
+[RichModuli](../Windows/RichModuli.lean) removes the exceptional moduli and keeps at least $aQ/2$ moduli with at least $aQ/4$ large values each. In [TupleCount](../Windows/TupleCount.lean) the constant coefficient 1 in Lemma 8.1 counts the entire forbidden union. The bound $q^{2r-1}\sqrt X$ for large $L$ suffices, since $\sqrt X=o(Q)$. This uses the same cost estimate as the signed sum and gives a weaker intermediate bound than the direct fibre count in the paper. At least $(a/4)^{2r}Q^{2r}/2$ ordered tuples of large values survive at each of these moduli.
+
+[TupleMass](../Windows/TupleMass.lean) proves the stated lower bound with constant $(a/2)(a/4)^{2r}a^{2r}/2$. For $r=1$ the unrestricted pair sum is bounded by the energy after division by the totient. This also handles the upper bound without assumptions on the exclusion parameters.

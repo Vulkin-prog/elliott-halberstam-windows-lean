@@ -3,7 +3,7 @@
 Lean formalization of [Brice Pouly, *A criterion for the Elliott–Halberstam conjecture using Dirichlet zeros in a common window*](https://doi.org/10.5281/zenodo.25484619)
 ([Hexagon 2612.05418v1](https://hexagonmath.org/2612.05418v1)).
 
-**Work in progress.** The paper characterizes the Elliott–Halberstam conjecture by an estimate for a signed sum of zeros. The estimate itself is open.
+All 14 numbered results have Lean proofs. Work on the independent statement comparison is in progress. The paper characterizes the Elliott–Halberstam conjecture by an estimate for a signed sum of zeros. The estimate itself is open.
 
 ## Build
 
@@ -16,7 +16,7 @@ lake exe cache get
 lake build
 ~~~
 
-[Progress and proof map](docs/proof-map.md) · [Proof changes and difficulties](docs/changes.md)
+[Statement and proof map](docs/proof-map.md) · [Proof changes and difficulties](docs/changes.md)
 
 The project is intended for a single Palomar comparison. The source of the
 mathematical statements is the first edition of the paper. New Lean code is
