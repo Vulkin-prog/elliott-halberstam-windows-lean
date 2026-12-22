@@ -79,3 +79,7 @@ The converse admits a finite argument at **one scale**. Take L = ⌊log x/(1+d)�
 5. [ScaleSharp](../Windows/ScaleSharp.lean) restores the prime number theorem error at conductor one. [Reverse](../Windows/Reverse.lean) proves the stated estimate for every θ < (1−b)/(1+d). The function y(q) may be chosen separately for every modulus. This is the formulation by arbitrary choices of the endpoints, which also handles a supremum that is not attained.
 
 [PairCriterion](../Windows/PairCriterion.lean) proves both implications, the version along any admissible sequence tending to zero, and the equivalent formulation that the estimate hold for arbitrarily small positive b. None of these implications proves the conjectural cancellation of the signed sum.
+
+## §8. One or several cosets
+
+The finite Fourier argument applies to the character group of a finite commutative monoid, with the size of its group of units in the depth bound. This includes the abelian group in the statement and directly handles `ZMod q`. For a single coset, `one_coset` uses no combinatorial factor. For unions, `coset_union_induct` proves bounds for the covered and uncovered parts simultaneously, by Pascal's identity and divisibility of the orders at proper intersections. The covered part never needs a bound on the ambient group. This also covers the empty family and duplicate cosets may be discarded by monotonicity of the binomial sum.

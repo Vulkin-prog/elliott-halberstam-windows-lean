@@ -14,7 +14,7 @@ A reduction counts as partial until every input has been proved in Lean.
 | 6.1 | Explicit formula in the common window | [Proved](../Windows/Explicit.lean) · `lemma_6_1` with an explicit exponent |
 | 7.1 | Equivalence of the moments on any subset | [Proved](../Windows/Trivial.lean) · `lemma_7_1` and `pair_iff_primitive` |
 | 7.2 | Dyadic second moment | [Proved](../Windows/Diagonal.lean) · `dyadic_second_moment` |
-| 8.1 | Fourier estimate for a union of cosets | Open |
+| 8.1 | Fourier estimate for a union of cosets | [Proved](../Windows/CosetUnion.lean) · `lemma_8_1` and `one_coset` |
 | 10.1 | Asymptotic large sieve on primes | Open |
 | 11.1 | Compression onto blocks | Open |
 | 11.2 | Projection of prime-supported vectors | Open |

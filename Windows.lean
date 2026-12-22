@@ -49,3 +49,7 @@ public import Windows.Edges
 public import Windows.ScaleSharp
 public import Windows.Reverse
 public import Windows.PairCriterion
+public import Windows.Dual
+public import Windows.Cosets
+public import Windows.FourierCoset
+public import Windows.CosetUnion
