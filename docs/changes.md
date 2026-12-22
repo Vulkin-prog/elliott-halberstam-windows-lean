@@ -35,3 +35,12 @@ The argument differs from the proof in §7. [Line](../Windows/Line.lean) invokes
 ### Transfer of the moments
 
 [Moments](../Windows/Moments.lean) normalizes by √X and proves M(k+1)² ≤ M(k) M(k+2) on every subset at a common height. Once all fixed moments are polynomially bounded, a saving at one positive integer order propagates in either direction by this single inequality. This also handles odd orders. The pointwise bound in §6 is the remaining input.
+
+## Lemma 3.1
+
+* [Denominator](../Windows/Denominator.lean) gives a lower bound 1/2 for the denominator on −1/16 ≤ Re s ≤ 17/16. This contains both lines used in the shift of §6 in the first edition. [Tails](../Windows/Tails.lean) proves the stated tail bound by using sinh(x+y) ≥ sinh(x) exp(y) for y ≥ 0, with h sinh(πT) = 4.
+* [Weight](../Windows/Weight.lean) moves the inverse Mellin integral and differentiates it under the integral sign. The estimates are uniform for every logarithmic coordinate v.
+* For any fixed derivative order, [Scaled](../Windows/Scaled.lean) actually proves exponential decay in |w| = |v − Ldσ| / √L. Move the contour by ±1/√L, choosing the sign of w. The factor exp(−|w|) comes out of the inverse integral. The linear part of the logarithm has already been removed, so this displacement costs only a bounded factor. [PowerDecay](../Windows/PowerDecay.lean) groups the remaining factors into a fixed number of blocks and applies Bernoulli's inequality.
+* [Taylor](../Windows/Taylor.lean) computes the order of vanishing of the difference from a Gaussian after clearing the denominator. This avoids choosing a logarithm branch. [Central](../Windows/Central.lean) telescopes the difference of the L-th powers with an integrable majorant on the full real line. The error is uniform and saves one full power of L at 1/2.
+
+Here `width L` denotes √L and `T b` the half-width of the spectral window. The explicit variant with exponential tails is `profile_exp`.

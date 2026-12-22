@@ -8,7 +8,7 @@ A reduction counts as partial until every input has been proved in Lean.
 | 1.1 | Pair criterion, including the sequence of levels | Partial · [pair test ↔ complete square](../Windows/Diagonal.lean) on any subset |
 | 2.1 | Criterion with conductor exclusions and even moments | Open |
 | 2.2 | Covariance, large values and absolute mass | Open |
-| 3.1 | Three Mellin profiles and normal approximation | Open |
+| 3.1 | Three Mellin profiles and normal approximation | [Proved](../Windows/Profiles.lean) · `lemma_3_1` |
 | 4.1 | Weighted progression estimates | Open |
 | 5.1 | Passage back to sharp intervals | Open |
 | 6.1 | Explicit formula in the common window | Open |
