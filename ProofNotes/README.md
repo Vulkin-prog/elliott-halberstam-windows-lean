@@ -83,3 +83,16 @@ python3 scripts/notes.py
 ~~~
 
 The last command checks the allowed axioms and reports dependency paths for selected proofs. The same credits and Apache 2.0 licence as in the main project apply. OpenAI Codex (GPT-6) developed and checked these supplementary proofs under the direction of Brice Pouly.
+
+## Checking the 29 main statements across every library
+
+[Reach.lean](../scripts/Reach.lean) checks the union of the dependency graphs of the 29 results at [the main revision](https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/tree/4efb3b705af54850a096b06076dcd656c5898155). In an already built checkout of that revision, use `lake env lean --run path/to/Reach.lean`. When using this checkout directly, run
+
+~~~sh
+lake build WindowSolution
+lake env lean --run scripts/Reach.lean
+~~~
+
+The script queues every named reference in the type and value of each declaration reached. It follows Lean's `ConstantInfo.getUsedConstantsAsSet` through Mathlib, Lean's core and other libraries without restricting the module names. It first verifies that the earlier, unselected proof `EHWindow.on_line` actually refers to `New.grh` in this environment. For the 29 proofs in `WindowSolution` the traversal found 81,244 declarations across 2,722 modules and 2,425,000 dependency edges. It did not reach `New.grh` or `sorryAx`. The only reachable axioms were `propext`, `Classical.choice` and `Quot.sound`. The only declaration reached from the modules under `AffineGRH` or `ErdosGRH` was `ErdosGRH.integral_vertical_eq_of_strip`, a contour integral lemma.
+
+The traversal checks which dependencies the given proof terms use. The Lean kernel handles proof checking. The two shorter windows in these notes have their own dependency checks in [notes.py](../scripts/notes.py).
