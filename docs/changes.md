@@ -109,3 +109,7 @@ The equivalence itself holds for **all** $0<\alpha<\theta$ and each fixed positi
 On the rough squarefree denominators we use $\mu(r)/r$ instead of $\mu(r)/\varphi(r)$. At primes above $Z$ the resulting multiplier is $W=\sum 1/r$ over these denominators. Its squared coefficient mass is at most $W$. The lower bound for $W$ follows from the squarefree decomposition, splitting off the small prime factors, and a first logarithmic moment estimate for the smooth part. In particular no asymptotic formula for a prime product is needed.
 
 After shifting, the frequencies remain distinct modulo one. A complete-period Gram bound suffices since $2(DZ)^4\le H$ in the parameter range. The proof makes the constant $2400\,\zeta(2)$ explicit and works for any integral scale $P$ and compatible block lengths, without a dyadic restriction.
+
+## §10. Additive expansion
+
+`Sieve.relative_exact` gives the coefficient at conductor $c\ell$ by Möbius inversion. If the two parameters share a prime, removing one factor of that prime leaves the totient ratio unchanged and removes no coprime divisor. Summation over the sharp band gives a uniform bound of two. After the additive sieve from the pinned library, `Sieve.bigK_op` bounds the off-diagonal form by $66Q^2$ times the two Euclidean norms when $1\le M\le Q^2$. The operator estimates are expressed as inequalities on all pairs of complex input vectors.

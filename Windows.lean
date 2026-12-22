@@ -72,3 +72,9 @@ public import Windows.RoughWeight
 public import Windows.Packing
 public import Windows.LocalSieve
 public import Windows.SieveLevel
+public import Windows.RelativeTotient
+public import Windows.Band
+public import Windows.ModeCoeff
+public import Windows.SieveKernel
+public import Windows.Forms
+public import Windows.RationalSieve
