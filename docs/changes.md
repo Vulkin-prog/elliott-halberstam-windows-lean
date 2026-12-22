@@ -125,3 +125,7 @@ The admissible starting point $P=\lceil 2+2N/Q\rceil$ allows a direct recursion.
 [PrimitiveKernel](../Windows/PrimitiveKernel.lean) expands the exact character sum, including the zero at a nonunit. For distinct primes $m,n$ the divisor $d$ of $|m-n|$ is prime to both. Counting the excluded multiples of $m$ or $n$ in $k$ at fixed $d$ bounds the error per entry by $(Q/m+Q/n)\tau(|m-n|)$. This alternative estimate combines with the treatment of small primes in one sum of squares. A mean bound for $\tau^2$ suffices. [ErrorNorm](../Windows/ErrorNorm.lean) gives $Q^{1.9}$ for their combined operator norm, for sufficiently large $Q$.
 
 [PrimeForms](../Windows/PrimeForms.lean) proves the estimate directly for pairs of complex vectors, on any subset of the primes up to the stated real length. [AsymptoticSieve](../Windows/AsymptoticSieve.lean) specializes it to (10.1), with the exact diagonal and an absolute constant.
+
+## Diagonal average (10.2)
+
+[QuadCount](../Windows/QuadCount.lean) starts with the exact sum of the integers and applies the same estimate twice, first to the totient and then to the number of primitive characters. Each application of Möbius inversion divides the main term by $\zeta(2)$ and costs at most one logarithm. The inverse zeta factor follows from Mathlib's L-series identity with a separate elementary bound on the tail. For every $Q\ge2$, [BandCount](../Windows/BandCount.lean) gives an explicit error $1/p+10(1+\log Q)^2/Q$ after division by $Q^2$.

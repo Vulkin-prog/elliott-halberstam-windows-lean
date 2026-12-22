@@ -99,3 +99,6 @@ public import Windows.PrimitiveKernel
 public import Windows.PrimeOperator
 public import Windows.PrimeForms
 public import Windows.AsymptoticSieve
+public import Windows.ZetaTwo
+public import Windows.QuadCount
+public import Windows.BandCount
