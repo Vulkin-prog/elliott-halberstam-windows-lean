@@ -2,6 +2,8 @@
 
 The reference is [version 1](https://doi.org/10.5281/zenodo.25484619). This file records differences from the printed arguments and refinements obtained in Lean.
 
+The 29 proofs in [WindowSolution](../WindowSolution.lean) do not use Dirichlet GRH. We retained earlier proofs under `Windows` to allow a comparison of the two arguments. The [account of the direct proofs](../Direct/README.md) lists the separate steps and the imported results, with instructions for checking the proof terms.
+
 ## Scales
 
 The finite grid is a finset of real numbers obtained from an integer interval. The lemma `mem_grid` recovers the definition in §1. The proof of positivity of the shift uses the elementary lower bound h ≥ b/2. The exact budget Q Xᵇ = X exp(−L^(1/3)) separates the savings in the modulus sum from the transform estimates.
@@ -24,9 +26,11 @@ Thus the lower limit is at least log cot(πb/(4(1+a)))/π. Taking a = 0 and a = 
 
 [LocalCount](../Windows/LocalCount.lean) combines the uniform zero count for Dirichlet characters with the Riemann zeta count at conductor one. It enlarges the half-open intervals on the left so that any zero at either endpoint of the **closed** window is included. Each distinct zero is counted with its analytic order of vanishing.
 
-The argument differs from the proof in §7. [Line](../Windows/Line.lean) invokes the proof of Dirichlet nonvanishing imported through the pinned dependency (`New.zeros_on_line New.grh`). In particular this argument uses a stronger input than the large sieve proof in the paper. It does not add a GRH assumption to the statements. On the critical line the transform has absolute value at most one. For q ≤ X and |t| ≤ X/2 one therefore has |Z| ≤ C_b L. For any subset S in that range the weighted diagonal is at most C'_b |S| L². This gives Lemma 7.2 with logarithmic exponent two, and also pays for all moduli in (1.3) at once.
+[Dyadic](../Direct/Dyadic.lean) proves Lemma 7.2 with logarithmic exponent two by a weighted large sieve. It preserves the primitive weight through Parseval, and sums the block norms from the two vertical lines before squaring. [High](../Direct/High.lean) sums this bound over dyadic shells. [Diagonal](../Direct/Diagonal.lean) uses it above the smaller cutoff. Below that cutoff Parseval reduces the diagonal loss to a bound for the maximum over residue classes and Proposition 4.1 applies.
 
-[Diagonal](../Windows/Diagonal.lean) proves both directions of the equivalence between the distinct-character test and the complete square. The same t is used for every modulus. The two maxima over classes can occur at different classes. This step does not establish equivalence with the prime-counting conjecture by itself.
+An earlier proof in [Line](../Windows/Line.lean) uses `New.zeros_on_line New.grh` from the pinned library. On the critical line the transform has absolute value at most one. For q ≤ X and |t| ≤ X/2 one therefore has |Z| ≤ C_b L. For any subset S in that range the weighted diagonal is at most C'_b |S| L². This gives another proof of Lemma 7.2.
+
+[The earlier diagonal argument](../Windows/Diagonal.lean) proves both directions of the equivalence between the distinct-character test and the complete square. The same t is used for every modulus. The two maxima over classes can occur at different classes. This step does not establish equivalence with the prime-counting conjecture by itself.
 
 ## Divisor estimate of §7
 
@@ -48,9 +52,10 @@ Here `width L` denotes √L and `T b` the half-width of the spectral window. The
 ## Lemma 6.1
 
 * [DirSeries](../Windows/DirSeries.lean) evaluates the right-hand integral by absolute convergence. [Residues](../Windows/Residues.lean) applies a weighted argument principle to the uncompleted L-function, keeping the pole at one with its sign.
-* The chosen left side is Re s = 1/(L+4). This avoids a residue at zero. There the reciprocal denominator has norm at most one, and X^(1/(L+4)) ≤ e. This simplification uses the same stronger input as the diagonal estimate. [Reflection](../Windows/Reflection.lean) reflects to the right of the critical line. A single application of the recurrence for the logarithmic derivative of Γ costs O(L). [LeftLog](../Windows/LeftLog.lean) uses the imported nonvanishing proof and keeps track of the difference between the logarithmic derivatives with and without a pole removed.
-* [Heights](../Windows/Heights.lean) chooses a sequence avoiding zeros on both horizontal sides, at fixed conductor. The polynomial bound there is sufficient because of exponential decay. [BoxLimit](../Windows/BoxLimit.lean) passes to the limit. [ResidueTail](../Windows/ResidueTail.lean) bounds the sum outside the closed common window by O_b(L), uniformly over all finite subsets.
-* [Explicit](../Windows/Explicit.lean) gives an error O_b(Xᵇ(L + |t|)) for all positive integers L and q ≤ X, |t| ≤ X. In particular the power of L in the stated range can be taken to be max(1,B)+1 with leading constant one for sufficiently large L. The original contour in the paper does not need the critical line input.
+* [Direct.Explicit](../Direct/Explicit.lean) uses the printed contour at Re s = −1/25. Moving the gamma factor by two gives a bound for the logarithmic derivative on that line by reflection to 26/25. The denominator of the transform has norm at least 49/50. The contour includes a simple zero at zero for primitive even characters of conductor greater than one. There is a pole at one for conductor one.
+* In an alternative proof the chosen left side is Re s = 1/(L+4). This avoids a residue at zero. There the reciprocal denominator has norm at most one, and X^(1/(L+4)) ≤ e. This simplification uses the imported nonvanishing theorem. [Reflection](../Windows/Reflection.lean) reflects to the right of the critical line. A single application of the recurrence for the logarithmic derivative of Γ costs O(L). [LeftLog](../Windows/LeftLog.lean) uses the imported nonvanishing proof and keeps track of the difference between the logarithmic derivatives with and without a pole removed.
+* In the alternative proof, [Heights](../Windows/Heights.lean) chooses a sequence avoiding zeros on both horizontal sides, at fixed conductor. The polynomial bound there is sufficient because of exponential decay. [BoxLimit](../Windows/BoxLimit.lean) passes to the limit. [ResidueTail](../Windows/ResidueTail.lean) bounds the sum outside the closed common window by O_b(L), uniformly over all finite subsets.
+* Both [the direct proof](../Direct/Explicit.lean) and [the alternative proof](../Windows/Explicit.lean) give an error O_b(Xᵇ(L + |t|)) for all positive integers L and q ≤ X, |t| ≤ X. In particular the power of L in the stated range can be taken to be max(1,B)+1 with leading constant one for sufficiently large L.
 
 ## §§4, 6 and 7. Pointwise bounds and induction
 
@@ -58,7 +63,7 @@ Here `width L` denotes √L and `T b` the half-width of the spectral window. The
 
 * For [ProgressionSum](../Windows/ProgressionSum.lean), n ↦ ⌊n/q⌋ is injective on each residue class. The zero index costs the bound at σ = 0. The positive indices cost the bound at σ = 1 times one harmonic sum. [Trivial](../Windows/Trivial.lean) also uses q/φ(q) ≤ ∑_{r|q} 1/φ(r) from ∑_{r|q} φ(r) = q and supermultiplicativity. This gives q times the maximum weighted discrepancy at most X L^5 for q ≤ Q, uniformly for **all** real heights.
 * [Induction](../Windows/Induction.lean) keeps a fixed reduced class while inverting the divisor sum, then takes the maximum. The formula includes all lifts from conductor one. [Lift](../Windows/Lift.lean) uses the bound on excluded prime powers proved for the previous variance paper. Up to x every relevant power divides q^⌊log x/log 2⌋, whose full divisor sum of Λ is at most (log x/log 2) log q.
-* [Transfer](../Windows/Transfer.lean) proves both implications between weighted errors and primitive first moments on every initial interval up to Q. The harmonic cost in this proof is bounded by (1 + log X)², sufficient here. The bound required by [Moments](../Windows/Moments.lean) is now discharged. The pair test and the weighted test are equivalent at each fixed b.
+* [Transfer](../Direct/Transfer.lean) proves both implications between weighted errors and primitive first moments on every initial interval up to Q. The harmonic cost in this proof is bounded by (1 + log X)², sufficient here. The bound required by [Moments](../Windows/Moments.lean) is now discharged. The pair test and the weighted test are equivalent at each fixed b.
 
 ## Proposition 4.1
 
@@ -66,7 +71,7 @@ Here `width L` denotes √L and `T b` the half-width of the spectral window. The
 
 [Abel](../Windows/Abel.lean) applies a finite summation identity. The endpoint and the first differences are bounded together by [Sample](../Windows/Sample.lean). A saving comes from the fixed level of distribution above X^(1+2d/3). Below this point, [Budget](../Windows/Budget.lean) separates the first integer in a progression from the part proportional to the length of the interval. Use the profile at 0 for the former and the tail of the profile at 1 for the latter.
 
-[Forward](../Windows/Forward.lean) takes the sharp level 1 − b under Elliott–Halberstam, and (1/2 + d/4)/(1 + 2d/3) in the unconditional range. The latter is strictly less than 1/2. [SharpBridge](../Windows/SharpBridge.lean) derives that range from the existing formal proof of uniform sharp character bounds using Dirichlet nonvanishing. The published argument via Bombieri–Vinogradov has weaker prerequisites. The Lean proof also yields the maximum over upper endpoints at each level strictly below 1/2.
+[Forward](../Direct/Forward.lean) takes the sharp level 1 − b under Elliott–Halberstam, and (1/2 + d/4)/(1 + 2d/3) in the unconditional range. The latter is strictly less than 1/2. [Level](../Direct/Level.lean) proves the maximum over the sharp cutoff at all levels strictly below 1/2 by the classical Bombieri–Vinogradov theorem. It relies on an [adaptation of the proof by Steve Hubbard and contributors](../THIRD_PARTY/goldbach-lean/CHANGES.md). [SharpBridge](../Windows/SharpBridge.lean) gives a separate proof via a stronger nonvanishing input.
 
 ## Proposition 5.1 and Theorem 1.1
 
@@ -78,7 +83,7 @@ The converse admits a finite argument at **one scale**. Take L = ⌊log x/(1+d)�
 4. The frequencies are (i−j)/L with 0 ≤ i,j < M. [TrigTest](../Windows/TrigTest.lean) bounds the coefficients independently of the endpoint before invoking the weighted estimate. The height is common to the entire sum over q. For |w| > L use the profile at 1 for the tail and the profile at 0 for the first term in a class.
 5. [ScaleSharp](../Windows/ScaleSharp.lean) restores the prime number theorem error at conductor one. [Reverse](../Windows/Reverse.lean) proves the stated estimate for every θ < (1−b)/(1+d). The function y(q) may be chosen separately for every modulus. This is the formulation by arbitrary choices of the endpoints, which also handles a supremum that is not attained.
 
-[PairCriterion](../Windows/PairCriterion.lean) proves both implications, the version along any admissible sequence tending to zero, and the equivalent formulation that the estimate hold for arbitrarily small positive b. None of these implications proves the conjectural cancellation of the signed sum.
+[Pairs](../Direct/Pairs.lean) proves both implications, the version along any admissible sequence tending to zero, and the equivalent formulation that the estimate hold for arbitrarily small positive b. None of these implications proves the conjectural cancellation of the signed sum.
 
 ## §8. One or several cosets
 
@@ -96,7 +101,7 @@ A second application of Cauchy's inequality gives the negligible primitive momen
 
 ## Theorem 2.1. Range of exponents
 
-`cost_exponential` gives any fixed exponential coefficient strictly below $1/2$ in place of $1/3$, absorbing any fixed power of the divisor count in the estimate. On the proved critical line we have the pointwise bound $V_q \ll_b \sqrt q L$ throughout the height range. This cancels the inverse square root of the modulus directly, avoiding a dyadic summation.
+`cost_exponential` gives any fixed exponential coefficient strictly below $1/2$ in place of $1/3$, absorbing any fixed power of the divisor count in the estimate. [Exclusion](../Direct/Exclusion.lean) uses $V_q \le \sqrt{q}(1+V_q^2/q)$ and the bound in [High](../Direct/High.lean) to sum the cost of the exclusions. This saves an application of Cauchy's inequality. The earlier pointwise estimate on the critical line also suffices.
 
 The equivalence itself holds for **all** $0<\alpha<\theta$ and each fixed positive integer $r$. The restriction $\theta<1$ in the paper guarantees that the conductor cutoff grows and removes repetitions and characters of small order. When $\theta\ge1$ the cutoff on the retained range is below one and the test keeps all primitive tuples. Theorems `many_sufficient` and `many_sequence` also cover the maximum over sharp endpoints and the sequence version. `many_often` only requires such tests arbitrarily close to zero.
 
@@ -132,7 +137,7 @@ The admissible starting point $P=\lceil 2+2N/Q\rceil$ allows a direct recursion.
 
 ## §12. Summation over primes
 
-The proof of [NormalPNT](../Windows/NormalPNT.lean) treats every pair of real endpoints in $[R X^{-1/10000},R X^{1/10000}]$. The interval is open on the left and closed on the right. After one logarithm is removed, Abel summation and continuous integration by parts compare the remaining oscillating Gaussian weight with its integral. The estimate for $\psi(x)-x$ comes from the conductor-one case of the same checked input as in §4. The estimate for $\psi-\vartheta$ is in Mathlib.
+The proof of [PNT](../Direct/PNT.lean) treats every pair of real endpoints in $[R X^{-1/10000},R X^{1/10000}]$. The interval is open on the left and closed on the right. After one logarithm is removed, Abel summation and continuous integration by parts compare the remaining oscillating Gaussian weight with its integral. The estimate for $\psi(x)-x$ comes from the conductor-one case of the Bombieri–Vinogradov estimate in §4. The estimate for $\psi-\vartheta$ is in Mathlib.
 
 After the exact change of variable, the first absolute moment of a Gaussian bounds both the linear term in $z$ and the cost of extending the integral to the real line. [NormalAverage](../Windows/NormalAverage.lean) gives a uniform bounded error for all polynomially bounded frequencies and also evaluates the short integral on $(-2,-1]$. The endpoint convention on this auxiliary test differs from the open interval in the paper. It has no effect on the limiting integral.
 
@@ -152,7 +157,7 @@ For $j=0,\ldots,L$, take the primes in the central interval satisfying $z_p\le j
 
 ## §12. Transfer to the zero sums
 
-For $X^{1.3}<n\le X^{1000}$ we split at the integer values of $\log n$. The profile on the line one and the ordinary large sieve give exponential savings even after summing the norms trivially over $O(L)$ sets. Together with [Rotated](../Windows/Rotated.lean) this gives a mean square error $O_b(1/L)$ between the finite Gaussian sum and $-e^{-ibLt}Z_\chi(t)$, after division by $Q^2$. The full covariance follows by Cauchy's inequality. [Covariance](../Windows/Covariance.lean) checks the constant $3(1-b)/(16\zeta(2)^2\sqrt{\pi\nu})$, the exponent $-\nu L(t-s)^2/4$ and the short-test correlation. The constants in the final errors can be fixed before the height exponent $B$. The threshold for $L$ can still depend on $B$.
+For $X^{1.3}<n\le X^{1000}$ we split at the integer values of $\log n$. The profile on the line one and the ordinary large sieve give exponential savings even after summing the norms trivially over $O(L)$ sets. Together with [the zero energy estimate](../Direct/Mass.lean) this gives a mean square error $O_b(1/L)$ between the finite Gaussian sum and $-e^{-ibLt}Z_\chi(t)$, after division by $Q^2$. The full covariance follows by Cauchy's inequality. [Mass](../Direct/Mass.lean) checks the constant $3(1-b)/(16\zeta(2)^2\sqrt{\pi\nu})$, the exponent $-\nu L(t-s)^2/4$ and the short-test correlation. The constants in the final errors can be fixed before the height exponent $B$. The threshold for $L$ can still depend on $B$.
 
 ## §12. Counting the large values directly
 
@@ -164,7 +169,7 @@ The square of the short test has length at most $Q^2$. [ShortFourth](../Windows/
 
 [RichModuli](../Windows/RichModuli.lean) removes the exceptional moduli and keeps at least $aQ/2$ moduli with at least $aQ/4$ large values each. In [TupleCount](../Windows/TupleCount.lean) the constant coefficient 1 in Lemma 8.1 counts the entire forbidden union. The bound $q^{2r-1}\sqrt X$ for large $L$ suffices, since $\sqrt X=o(Q)$. This uses the same cost estimate as the signed sum and gives a weaker intermediate bound than the direct fibre count in the paper. At least $(a/4)^{2r}Q^{2r}/2$ ordered tuples of large values survive at each of these moduli.
 
-[TupleMass](../Windows/TupleMass.lean) proves the stated lower bound with constant $(a/2)(a/4)^{2r}a^{2r}/2$. For $r=1$ the unrestricted pair sum is bounded by the energy after division by the totient. This also handles the upper bound without assumptions on the exclusion parameters.
+[Mass](../Direct/Mass.lean) proves the stated lower bound with constant $(a/2)(a/4)^{2r}a^{2r}/2$. For $r=1$ the unrestricted pair sum is bounded by the energy after division by the totient. This also handles the upper bound without assumptions on the exclusion parameters.
 
 ## Implied constants and the endpoint supremum
 

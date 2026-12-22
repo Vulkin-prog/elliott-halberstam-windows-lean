@@ -10,3 +10,10 @@ https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade6
 The local audit scripts in scripts/ adapt the Apache 2.0 audit for
 prime-variance-lean. They check the present CommonWindow statements and
 track their dependencies through the pinned libraries to New.grh.
+
+LeanLab in the additional proof is adapted from GoldbachLean.
+Copyright 2026 Steve Hubbard. Includes code by the
+PrimeNumberTheoremAnd contributors. Apache License 2.0.
+https://github.com/sthubbar/goldbach-lean/tree/4d87394fed5e86a866ec2335621dc1b57f2e0c9d
+See THIRD_PARTY/goldbach-lean/NOTICE for upstream attributions and
+THIRD_PARTY/goldbach-lean/CHANGES.md for version and file information.

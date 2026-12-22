@@ -148,3 +148,4 @@ public import Windows.Distinct
 public import Windows.Fibres
 public import Windows.MellinIdentity
 public import Windows.Span
+public import Direct

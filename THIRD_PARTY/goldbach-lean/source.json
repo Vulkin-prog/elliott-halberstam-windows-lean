@@ -1,0 +1,342 @@
+{
+  "repository": "https://github.com/sthubbar/goldbach-lean",
+  "commit": "4d87394fed5e86a866ec2335621dc1b57f2e0c9d",
+  "entry": "entries/bombierivinogradov1965/",
+  "files": {
+    "LeanLab/ChenExplicit/Statements.lean": {
+      "source": "LeanLab/ChenExplicit/Statements.lean",
+      "blob": "984b07dd511388f65512f29801922aea7a3fe888",
+      "sha256": "087cd862d6cabf10522d963b1d189345d6f11ab4af70ab26fd003f9d0e4f5516"
+    },
+    "LeanLab/Common/Goldbach.lean": {
+      "source": "LeanLab/Common/Goldbach.lean",
+      "blob": "c5d726e5ff37614c8800b3ee054b56acdb77e208",
+      "sha256": "9727817a5f8dbb52e0588962b6b5f6fbfd80ab6379142bdbbabd2370bdfbd5f7"
+    },
+    "LeanLab/HeathBrown1985/DivMoments.lean": {
+      "source": "LeanLab/HeathBrown1985/DivMoments.lean",
+      "blob": "e249f50bee37eeb92df8481423010e40a31845c0",
+      "sha256": "3ed15333f4bd40c91fe8ed1190ac494f2713a72c01321f2e2ca814c7b26d59b9"
+    },
+    "LeanLab/HeathBrown1985/Elementary.lean": {
+      "source": "LeanLab/HeathBrown1985/Elementary.lean",
+      "blob": "aded24a7c0acc3cb20aecc07a7e0d5359ae4f705",
+      "sha256": "ce8807f79cab01dfe8062e9e4139f221639972eaf2efa9fbe6d2fa85c2fa96e3"
+    },
+    "LeanLab/HeathBrown1985/Lemma2.lean": {
+      "source": "LeanLab/HeathBrown1985/Lemma2.lean",
+      "blob": "cbde5f265e791b27f9871e2eadb5661b6bbf7ded",
+      "sha256": "acf437dbecc4f3e63d5d4a770387e22b03fe8c4521d7ea2ae929f78a68e33ad2"
+    },
+    "LeanLab/HeathBrown1985/Statements.lean": {
+      "source": "LeanLab/HeathBrown1985/Statements.lean",
+      "blob": "0357b9e7850d22b76216fd1d32d313c7270aba6b",
+      "sha256": "64d712bab37535b3e2f3431b3b9c9cf58110cd39ef86c629586c3338e29e1395"
+    },
+    "LeanLab/PNTPort/BV/Assembly.lean": {
+      "source": "LeanLab/PNTPort/BV/Assembly.lean",
+      "blob": "1d27b2166e4dc212cbfe300ac5d4228a12d310a8",
+      "sha256": "fbd558d7f021c1098c08b67ee9095c89b80705e74bf5ba9bce678d78e0d9dc02"
+    },
+    "LeanLab/PNTPort/BV/Characters.lean": {
+      "source": "LeanLab/PNTPort/BV/Characters.lean",
+      "blob": "23a30a47935b1f35c51dbcbf66db83c3938b575c",
+      "sha256": "a9f7bc70bcdb84fc6d0a439f707813ebb49c2592640e302d1d588bdae74e5d70"
+    },
+    "LeanLab/PNTPort/BV/Decomp.lean": {
+      "source": "LeanLab/PNTPort/BV/Decomp.lean",
+      "blob": "ee72d78e47b06070f975ee7531511bdfb3fa1377",
+      "sha256": "74b65b6bbf8053b35ef8454ecb6cfd7c2c5376b1571210db83712b8373eb5425"
+    },
+    "LeanLab/PNTPort/BV/FromSW.lean": {
+      "source": "LeanLab/PNTPort/BV/FromSW.lean",
+      "blob": "1da845bcac5d90d71a3248b454afee51dacd62a5",
+      "sha256": "a896fdf9bca1fbdcdc1571b44151e0bfb21619edaa5bfa156fa316013f1be92c"
+    },
+    "LeanLab/PNTPort/BV/Helpers.lean": {
+      "source": "LeanLab/PNTPort/BV/Helpers.lean",
+      "blob": "afcf2e8944b504ae606010165ede241ecf0810e3",
+      "sha256": "a575df89b821de52fca946ef2f256ef9b09cb949e5f51fd7dc7b08cd43e321bb"
+    },
+    "LeanLab/PNTPort/BV/Hyperbolic.lean": {
+      "source": "LeanLab/PNTPort/BV/Hyperbolic.lean",
+      "blob": "42ce47e19a5349a3abc926b4867f0782e706771f",
+      "sha256": "4adb5e9f1679312b89464a614e551d61849a57199082130fd369f5a88a9385d1"
+    },
+    "LeanLab/PNTPort/BV/LCAux.lean": {
+      "source": "LeanLab/PNTPort/BV/LCAux.lean",
+      "blob": "f234e18f6efbf3d388a1c48b71dffef921e8829f",
+      "sha256": "4aa8b090b6ceac7513155f4c248e40e82bad59b5ec42c182b700d8618c36921f"
+    },
+    "LeanLab/PNTPort/BV/LargeConductorProof.lean": {
+      "source": "LeanLab/PNTPort/BV/LargeConductorProof.lean",
+      "blob": "8eda5b0f219f90e11ab129f599077ae0c50af1fd",
+      "sha256": "3ea234a1768dc991c9686f7bd9cc089ce9517d1d4a99c37324029a1db9629533"
+    },
+    "LeanLab/PNTPort/BV/PolyaVinogradov.lean": {
+      "source": "LeanLab/PNTPort/BV/PolyaVinogradov.lean",
+      "blob": "06e40f566ab18c554bd201c9304291bb4bd1ce0a",
+      "sha256": "5bdd9c3949b5908221f007c5c2e357cac72d0d2eb3734008d241e84a824013f0"
+    },
+    "LeanLab/PNTPort/BV/S4Blocks.lean": {
+      "source": "LeanLab/PNTPort/BV/S4Blocks.lean",
+      "blob": "b136ae4f985df9821557137bea9c814dc4434927",
+      "sha256": "5aff7e6d96852931d23835df849f4445016f3a843832737d3688e013c3dcac23"
+    },
+    "LeanLab/PNTPort/BV/Statements.lean": {
+      "source": "LeanLab/PNTPort/BV/Statements.lean",
+      "blob": "5f4197555831ab6eb761f467e94b2eb094a850f1",
+      "sha256": "d332da82cb4473e5d654dd2a273573d9e76b74ebcedfeb5f0284e01b8e57af55"
+    },
+    "LeanLab/PNTPort/BV/TypeI.lean": {
+      "source": "LeanLab/PNTPort/BV/TypeI.lean",
+      "blob": "3df675a4a32e9fed79ea7b4ca95204db779a65cd",
+      "sha256": "d948be2ceed8152088ea9b1971c0712e82e6903c3dc3a1a75fc4236f836638ba"
+    },
+    "LeanLab/PNTPort/BV/TypeII.lean": {
+      "source": "LeanLab/PNTPort/BV/TypeII.lean",
+      "blob": "6caf42f00e54ea2d43dbf6ce90510fef62a8e42d",
+      "sha256": "6d0d02f4134a88191d53355713d3e2fda09aae22a453b0d3224c7ff82dbc6c07"
+    },
+    "LeanLab/PNTPort/BV/TypeIIAux.lean": {
+      "source": "LeanLab/PNTPort/BV/TypeIIAux.lean",
+      "blob": "c73e0d8c48eb836cb355d8e7f8b57efa82b747d0",
+      "sha256": "97fc1e8a24f61f48c30bc8f58d4011e7f48f37c33b51ac78e10e66c8f6975d33"
+    },
+    "LeanLab/PNTPort/BV/Vaughan.lean": {
+      "source": "LeanLab/PNTPort/BV/Vaughan.lean",
+      "blob": "3d64f6f31a72145f467ac72cfae3bf3d4b2df398",
+      "sha256": "35c5b0e9b1aa55c2db373f85d0640771d89efa77801755195a4154b1b1183ee2"
+    },
+    "LeanLab/PNTPort/BVMax/Grid.lean": {
+      "source": "LeanLab/PNTPort/BVMax/Grid.lean",
+      "blob": "d54b0d19e80fe2f0b96d24401e0e922d970b80cf",
+      "sha256": "bca26435f188b958927b6f3d20e8380017ce4dd8ba71afa9ebf6a9b16461ed41"
+    },
+    "LeanLab/PNTPort/DirichletZF/Estermann.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/Estermann.lean",
+      "blob": "7df1f6df51b45aa98b79c4289070211109af0f24",
+      "sha256": "eafca3ab817649f8f8d2d25b0d111764632f6beb87ba86db086135c3bebf3c57"
+    },
+    "LeanLab/PNTPort/DirichletZF/Exceptional.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/Exceptional.lean",
+      "blob": "5c8228a6d4406cb7acdbd023675f5ded3adceded",
+      "sha256": "08dbf377d0ffb3732b52774c694738c405f793f5841729a790ad6009f9e27743"
+    },
+    "LeanLab/PNTPort/DirichletZF/Growth.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/Growth.lean",
+      "blob": "456ec5d7ff3a2bdc82fd3621c8ddd2022cf5dfc4",
+      "sha256": "117c37af01e81a0232c2f394d87ed0dfc90ffaa36deb1a4d2ea07c55e54eefa8"
+    },
+    "LeanLab/PNTPort/DirichletZF/LogDeriv.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/LogDeriv.lean",
+      "blob": "a9f052d90d036e018e33079b04fb9ed88d79809c",
+      "sha256": "76b224985240e4c3483f41fb26efb82919a64b793c0eea5300c153c3b9eda8e3"
+    },
+    "LeanLab/PNTPort/DirichletZF/LogDerivStrip.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/LogDerivStrip.lean",
+      "blob": "82365027c44f65c729add6284e898eb8ba7a8db0",
+      "sha256": "e2b22f15d9c9257cd67822d9fac2ec26650cc0ee3b7b01a688658f3b7f6da6ae"
+    },
+    "LeanLab/PNTPort/DirichletZF/LogDerivStripZF.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/LogDerivStripZF.lean",
+      "blob": "f26049c999d5e66f431126f08ad5ff499880ae82",
+      "sha256": "70886d992c631242b21489bfec70ce06b14b07d9181a296951a64c0eee72cae4"
+    },
+    "LeanLab/PNTPort/DirichletZF/NearOne.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/NearOne.lean",
+      "blob": "86aeb9c276e3ef2372c94c83f31404e069477a23",
+      "sha256": "0848be3d7c41b75344a77c981fa641de7f885c4252b14b17936f953bc2c663bd"
+    },
+    "LeanLab/PNTPort/DirichletZF/Page.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/Page.lean",
+      "blob": "4ad4d38858cf1a5932994bec51fc99d17e75dea9",
+      "sha256": "7449bdd59501746e48ba925a0f01087d38cbc96b436dad0b5d23e17b1d394101"
+    },
+    "LeanLab/PNTPort/DirichletZF/RealZero.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/RealZero.lean",
+      "blob": "d7308656da71b558f52dc18191b97716ba4c3aa8",
+      "sha256": "83076e97d5154f4fef9797752be497085fcbd6d34d89b0dabbae6da24cd4f213"
+    },
+    "LeanLab/PNTPort/DirichletZF/Siegel.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/Siegel.lean",
+      "blob": "a94af1570f3c8188417d9685451c09fa57057ee7",
+      "sha256": "317313291dd11b29ab919e40e76ce3252f8f2d9f635e797aeaddf9b7a1e0e4a8"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelBounds.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelBounds.lean",
+      "blob": "406065326ac40b7a72c80d89c12135381bf0d6bc",
+      "sha256": "6dca0150d63437643299af9d661bf85d24ff74ada3d27f0ea1cfc98ccc3c8c66"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelG.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelG.lean",
+      "blob": "c92d842cba28e34861c61a1a5472b0416d531831",
+      "sha256": "044d571457bfa4088f98ee8f92279c47feb6886dc11065488116bafb61155651"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelLift.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelLift.lean",
+      "blob": "d2d806a8a3f80ca9e56e48db5e09a96ff4557c98",
+      "sha256": "2747edc2ac72b438e1c555183c5a88a852336ec758436bda377a44a446f91d97"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelPair.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelPair.lean",
+      "blob": "a4940596274add2759b40842ad74a86cc78c0332",
+      "sha256": "7f7c38678190c058b229c94bd24c05f50c5ba5c0f9eb73835900a82d67dbf5fb"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelSign.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelSign.lean",
+      "blob": "70ae3bec2af633c50fb56d41b9a324424bbae78a",
+      "sha256": "e62bba81872a46424d929922bf5f1073edb643a580975a6a838ca22c75b38dfc"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelSigns.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelSigns.lean",
+      "blob": "2d8fe2a4a9a7d2eae84a15cd67afa2898088214c",
+      "sha256": "dc67cf94ef928bceff0d9e5b24ebe1902d15dbe37175dcff34d89642e9ad0967"
+    },
+    "LeanLab/PNTPort/DirichletZF/SiegelTaylor.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/SiegelTaylor.lean",
+      "blob": "8532e15ee6c54132ab1e7a8a37a6db4423083a68",
+      "sha256": "a513ad5c2e3032c4247b624ae48393790940465f85ba590c499940c88b25bf86"
+    },
+    "LeanLab/PNTPort/DirichletZF/ThreeFourOne.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/ThreeFourOne.lean",
+      "blob": "f63646efe5a3b2721f8fca5c9437d3eb9c2fd978",
+      "sha256": "9ace5005d57ffdfb0b490138abe80481655119dd21598b936021c5e648f8fffb"
+    },
+    "LeanLab/PNTPort/DirichletZF/ZeroFree.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/ZeroFree.lean",
+      "blob": "ca254241429e95894345729261e2296e184b20d3",
+      "sha256": "b49036749566d5a88de4deccee7a07a812c50e81d8d0e15e3078a6e0f46c79fe"
+    },
+    "LeanLab/PNTPort/DirichletZF/ZeroFreeAll.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/ZeroFreeAll.lean",
+      "blob": "97f3af4edd7020df922d0e0feb5777ac9a7872b4",
+      "sha256": "832bab6cf358a984364acabcfb1e8952beb2bc313fcb364987c37838d5d9a17f"
+    },
+    "LeanLab/PNTPort/DirichletZF/ZeroFreeReal.lean": {
+      "source": "LeanLab/PNTPort/DirichletZF/ZeroFreeReal.lean",
+      "blob": "751d0e533c80bdff23987c022e1d75ac0d2269b4",
+      "sha256": "33a5d9ef9ded3ff4a3f864cf787ee9b11f6ee64d7b9b20f7a0a51dc3b0cd6cf4"
+    },
+    "LeanLab/PNTPort/LargeSieve/Basic.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/Basic.lean",
+      "blob": "c949badfb494493cc919c70ecb2e21a22e8fcaa1",
+      "sha256": "91134f9f586357f45d5eaabaee9512f29bdd021e06c56bcef1f7a0d4bbf5824d"
+    },
+    "LeanLab/PNTPort/LargeSieve/Bilinear.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/Bilinear.lean",
+      "blob": "416b11690e6bb373f6d2abce93b30bd06376ebba",
+      "sha256": "adb72d740b81ac16428c208fab87ba06dd0714e85878354ee3e213552e24c2b8"
+    },
+    "LeanLab/PNTPort/LargeSieve/Dual.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/Dual.lean",
+      "blob": "6347a5a0ae288e88dfdbcb945258d0b9f7ee303b",
+      "sha256": "628ed4e68514a4caeb38f82b495ed4d009cc3a979d1c06da5de6c4f42ca48850"
+    },
+    "LeanLab/PNTPort/LargeSieve/Farey.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/Farey.lean",
+      "blob": "83c076dccdca7a7b3b11008f93bee3e6f4131f7b",
+      "sha256": "a18fa2c4fafb900086cc4d7249c898f27b2c16b1a27ca4404bcea7b58769045c"
+    },
+    "LeanLab/PNTPort/LargeSieve/Multiplicative.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/Multiplicative.lean",
+      "blob": "f6fd8c69995a1f5690ca1f6780bb4eeeed00de8b",
+      "sha256": "a6d4a47b5017dd28bd0e1246152d56eb8c94b6591c8f191a3ef89c62a9b64de5"
+    },
+    "LeanLab/PNTPort/LargeSieve/Parseval.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/Parseval.lean",
+      "blob": "3a8c288bf86e95b1dcc2d422e9db82e03fe046fb",
+      "sha256": "fb77a5babb645efd276cd45ef4574f0b7d18fa9235222432bd8dae5c7c48fedb"
+    },
+    "LeanLab/PNTPort/LargeSieve/PrimeSieve.lean": {
+      "source": "LeanLab/PNTPort/LargeSieve/PrimeSieve.lean",
+      "blob": "e693addbcbaf2b94b33120362de0fe89f2aa7722",
+      "sha256": "1ffe375912c8d1f22fde6404c875405832068d12340ade726d4eb5987a74dbe3"
+    },
+    "LeanLab/PNTPort/Perron/Cauchy.lean": {
+      "source": "LeanLab/PNTPort/Perron/Cauchy.lean",
+      "blob": "eea09c6b2291731b0e7dd2b858ee10ad1e504c9b",
+      "sha256": "d544971e2eef5c84acb79c01879cec3eb869d23a5f12e355f39c96b56dedb32b"
+    },
+    "LeanLab/PNTPort/Perron/Cutoff.lean": {
+      "source": "LeanLab/PNTPort/Perron/Cutoff.lean",
+      "blob": "d5545f05ee374244f969ea000afa61881ec86ace",
+      "sha256": "f5a38463ccb0b6d9528bc44cdf6a7387b7c29e826f62f864d908396ead9f9a1d"
+    },
+    "LeanLab/PNTPort/Perron/Sinc.lean": {
+      "source": "LeanLab/PNTPort/Perron/Sinc.lean",
+      "blob": "1bd2d1cf5a9b3fb1bdace1c480c579ccac14c612",
+      "sha256": "4ac39cf48f070381c38a10bb2fecdea075747909c5036ffc2ad06e929c067e3d"
+    },
+    "LeanLab/PNTPort/PsiChi/Assembly.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/Assembly.lean",
+      "blob": "e3f2f5cfa0b5a3b63bb02808fe6c1a44938d509d",
+      "sha256": "4991f3222215efcf5448707c629cb71267ddd51042e1578363812f8bada6902d"
+    },
+    "LeanLab/PNTPort/PsiChi/Contour.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/Contour.lean",
+      "blob": "1a22ecea3261129d66f9f0819efed026357624be",
+      "sha256": "56ef262b6050099e13027e81dbd2366199f16f0bd77a3b3bdfd7614bdce6657b"
+    },
+    "LeanLab/PNTPort/PsiChi/Final.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/Final.lean",
+      "blob": "81a5de7ae767772c32f3b11955198a0e202230e5",
+      "sha256": "f178018465dafa86f9a96ede12f13b23606216abd30da4970656351ab9c816f8"
+    },
+    "LeanLab/PNTPort/PsiChi/SiegelWalfisz.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/SiegelWalfisz.lean",
+      "blob": "7803506000ca81fe88331ca769c8ff1dabd55815",
+      "sha256": "00924680d4184b66088f5c5f6505e48076f58dbba707c33f01a1bdaa3a64c791"
+    },
+    "LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean",
+      "blob": "b0f33e1e5c4d766d87713d6d16be602cfa5a4238",
+      "sha256": "f290c4603460b48fd40d11cf2a48aa13224bbfff696e3979b20f6e067aed4993"
+    },
+    "LeanLab/PNTPort/PsiChi/Unsmooth.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/Unsmooth.lean",
+      "blob": "4c8f87c991552dcce99be15c1c0c871d0aa145f7",
+      "sha256": "248dc21c2c7f260280e174e70444583d9bf1e704094e21083b910a00f6382667"
+    },
+    "LeanLab/PNTPort/PsiChi/ZeroHyp.lean": {
+      "source": "LeanLab/PNTPort/PsiChi/ZeroHyp.lean",
+      "blob": "d80c0f44c2c6d0ca0c2387308972da179bf63e36",
+      "sha256": "7ffe4390daa79421c802413f67869b60455c49fcf34d8df477f43fb5b3e93856"
+    },
+    "LeanLab/PNTPort/StrongPNT/Bridge.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/Bridge.lean",
+      "blob": "1ab94067c63fd62d1e1276616599d798a80fb2ac",
+      "sha256": "0c6d8841eb73212d3b7ef26e9cbbe6929bf371b7dae676df844f6a6696ea60b4"
+    },
+    "LeanLab/PNTPort/StrongPNT/Mathlib/Algebra/Notation/Support.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/Mathlib/Algebra/Notation/Support.lean",
+      "blob": "931dad061c2384230104a5ccef93faccfb13a6f8",
+      "sha256": "6dfcc37ec851b92af294fd979a8cfd6bbeae88b44e31929b5809068d37541802"
+    },
+    "LeanLab/PNTPort/StrongPNT/MediumPNT.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/MediumPNT.lean",
+      "blob": "c60a2d6c949ef0ce13dc5ad9bf2d16507f84a5ae",
+      "sha256": "070cd8f898ed99c2af7fed362ef6446cb94e3e6e6cbd7f020593f1bb397c1679"
+    },
+    "LeanLab/PNTPort/StrongPNT/MellinCalculus.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/MellinCalculus.lean",
+      "blob": "2f9dc77a139900a543b74a8955587d1a42d72462",
+      "sha256": "d8a6627e738e4b9418522bcaa6e6465ef0709dd896d5bb4a6f23c1ae16a7182e"
+    },
+    "LeanLab/PNTPort/StrongPNT/SmoothExistence.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/SmoothExistence.lean",
+      "blob": "dec11cea570f3ba3830719dec0c89d2759f161fa",
+      "sha256": "eaef7b56369593bf1b70321d4bcbf3cc175ed7a5de27b5bbf58f6da8cf96127f"
+    },
+    "LeanLab/PNTPort/StrongPNT/StrongPNT.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/StrongPNT.lean",
+      "blob": "9df629d066c1d37883780e2dd6a416a5b4d0a92f",
+      "sha256": "cdcd62b711c25a39dcd5a9ab89f6454ca282286248b0b7b7c87951a7eac5d8de"
+    },
+    "LeanLab/PNTPort/StrongPNT/ZetaBoundsExtra.lean": {
+      "source": "LeanLab/PNTPort/StrongPNT/ZetaBounds.lean",
+      "blob": "92ac979239b6e3ae757755bc5634326cf1c142bd",
+      "sha256": "fd0e78cce057be598daf8dfa33f373a8eea3dfffd92747da95ee49dbbaf1c915"
+    }
+  }
+}
