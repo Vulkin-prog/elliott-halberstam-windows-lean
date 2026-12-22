@@ -5,14 +5,14 @@ A reduction counts as partial until every input has been proved in Lean.
 
 | Source | Statement | Status |
 |---|---|---|
-| 1.1 | Pair criterion, including the sequence of levels | Partial · [pair test ↔ complete square](../Windows/Diagonal.lean) on any subset |
+| 1.1 | Pair criterion, including the sequence of levels | Partial · [pair test ↔ weighted progressions](../Windows/Transfer.lean) at fixed b |
 | 2.1 | Criterion with conductor exclusions and even moments | Open |
 | 2.2 | Covariance, large values and absolute mass | Open |
 | 3.1 | Three Mellin profiles and normal approximation | [Proved](../Windows/Profiles.lean) · `lemma_3_1` |
 | 4.1 | Weighted progression estimates | Open |
 | 5.1 | Passage back to sharp intervals | Open |
 | 6.1 | Explicit formula in the common window | [Proved](../Windows/Explicit.lean) · `lemma_6_1` with an explicit exponent |
-| 7.1 | Equivalence of the moments on any subset | Partial · [all adjacent moments](../Windows/Moments.lean) given the primitive pointwise bound |
+| 7.1 | Equivalence of the moments on any subset | [Proved](../Windows/Trivial.lean) · `lemma_7_1` and `pair_iff_primitive` |
 | 7.2 | Dyadic second moment | [Proved](../Windows/Diagonal.lean) · `dyadic_second_moment` |
 | 8.1 | Fourier estimate for a union of cosets | Open |
 | 10.1 | Asymptotic large sieve on primes | Open |

@@ -34,7 +34,7 @@ The argument differs from the proof in §7. [Line](../Windows/Line.lean) invokes
 
 ### Transfer of the moments
 
-[Moments](../Windows/Moments.lean) normalizes by √X and proves M(k+1)² ≤ M(k) M(k+2) on every subset at a common height. Once all fixed moments are polynomially bounded, a saving at one positive integer order propagates in either direction by this single inequality. This also handles odd orders. The pointwise bound in §6 is the remaining input.
+[Moments](../Windows/Moments.lean) normalizes by √X and proves M(k+1)² ≤ M(k) M(k+2) on every subset at a common height. Once all fixed moments are polynomially bounded, a saving at one positive integer order propagates in either direction by this single inequality. This also handles odd orders. The pointwise bound is proved below.
 
 ## Lemma 3.1
 
@@ -51,3 +51,11 @@ Here `width L` denotes √L and `T b` the half-width of the spectral window. The
 * The chosen left side is Re s = 1/(L+4). This avoids a residue at zero. There the reciprocal denominator has norm at most one, and X^(1/(L+4)) ≤ e. This simplification uses the same stronger input as the diagonal estimate. [Reflection](../Windows/Reflection.lean) reflects to the right of the critical line. A single application of the recurrence for the logarithmic derivative of Γ costs O(L). [LeftLog](../Windows/LeftLog.lean) uses the imported nonvanishing proof and keeps track of the difference between the logarithmic derivatives with and without a pole removed.
 * [Heights](../Windows/Heights.lean) chooses a sequence avoiding zeros on both horizontal sides, at fixed conductor. The polynomial bound there is sufficient because of exponential decay. [BoxLimit](../Windows/BoxLimit.lean) passes to the limit. [ResidueTail](../Windows/ResidueTail.lean) bounds the sum outside the closed common window by O_b(L), uniformly over all finite subsets.
 * [Explicit](../Windows/Explicit.lean) gives an error O_b(Xᵇ(L + |t|)) for all positive integers L and q ≤ X, |t| ≤ X. In particular the power of L in the stated range can be taken to be max(1,B)+1 with leading constant one for sufficiently large L. The original contour in the paper does not need the critical line input.
+
+## §§4, 6 and 7. Pointwise bounds and induction
+
+[Cut](../Windows/Cut.lean) truncates the n-sum at X^1000, with total error at most one for sufficiently large L, uniformly after multiplication by any coefficients of norm at most one. Half of the excess of the right contour over 1 pays for this truncation. The exponent is chosen for convenience.
+
+* For [ProgressionSum](../Windows/ProgressionSum.lean), n ↦ ⌊n/q⌋ is injective on each residue class. The zero index costs the bound at σ = 0. The positive indices cost the bound at σ = 1 times one harmonic sum. [Trivial](../Windows/Trivial.lean) also uses q/φ(q) ≤ ∑_{r|q} 1/φ(r) from ∑_{r|q} φ(r) = q and supermultiplicativity. This gives q times the maximum weighted discrepancy at most X L^5 for q ≤ Q, uniformly for **all** real heights.
+* [Induction](../Windows/Induction.lean) keeps a fixed reduced class while inverting the divisor sum, then takes the maximum. The formula includes all lifts from conductor one. [Lift](../Windows/Lift.lean) uses the bound on excluded prime powers proved for the previous variance paper. Up to x every relevant power divides q^⌊log x/log 2⌋, whose full divisor sum of Λ is at most (log x/log 2) log q.
+* [Transfer](../Windows/Transfer.lean) proves both implications between weighted errors and primitive first moments on every initial interval up to Q. The harmonic cost in this proof is bounded by (1 + log X)², sufficient here. The bound required by [Moments](../Windows/Moments.lean) is now discharged. The pair test and the weighted test are equivalent at each fixed b.

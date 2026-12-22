@@ -17,3 +17,11 @@ public import Windows.LeftIntegral
 public import Windows.Heights
 public import Windows.BoxLimit
 public import Windows.Explicit
+public import Windows.Progressions
+public import Windows.Cut
+public import Windows.BasicWeight
+public import Windows.Induction
+public import Windows.Lift
+public import Windows.ProgressionSum
+public import Windows.Trivial
+public import Windows.Transfer
