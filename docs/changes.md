@@ -31,3 +31,7 @@ The argument differs from the proof in §7. [Line](../Windows/Line.lean) invokes
 ## Divisor estimate of §7
 
 [Divisors](../Windows/Divisors.lean) uses submultiplicativity of the divisor count τ, which follows from factoring each divisor of jk as a product of divisors of j and k. Summing over the τ(n) factorizations of n gives the next harmonic moment from the square of the preceding one. This yields the published exponent 2^(k+1) for the weighted moment of order k. It avoids keeping track of labels on repeated prime factors.
+
+### Transfer of the moments
+
+[Moments](../Windows/Moments.lean) normalizes by √X and proves M(k+1)² ≤ M(k) M(k+2) on every subset at a common height. Once all fixed moments are polynomially bounded, a saving at one positive integer order propagates in either direction by this single inequality. This also handles odd orders. The pointwise bound in §6 is the remaining input.
