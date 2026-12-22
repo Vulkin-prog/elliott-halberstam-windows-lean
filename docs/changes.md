@@ -44,3 +44,10 @@ The argument differs from the proof in §7. [Line](../Windows/Line.lean) invokes
 * [Taylor](../Windows/Taylor.lean) computes the order of vanishing of the difference from a Gaussian after clearing the denominator. This avoids choosing a logarithm branch. [Central](../Windows/Central.lean) telescopes the difference of the L-th powers with an integrable majorant on the full real line. The error is uniform and saves one full power of L at 1/2.
 
 Here `width L` denotes √L and `T b` the half-width of the spectral window. The explicit variant with exponential tails is `profile_exp`.
+
+## Lemma 6.1
+
+* [DirSeries](../Windows/DirSeries.lean) evaluates the right-hand integral by absolute convergence. [Residues](../Windows/Residues.lean) applies a weighted argument principle to the uncompleted L-function, keeping the pole at one with its sign.
+* The chosen left side is Re s = 1/(L+4). This avoids a residue at zero. There the reciprocal denominator has norm at most one, and X^(1/(L+4)) ≤ e. This simplification uses the same stronger input as the diagonal estimate. [Reflection](../Windows/Reflection.lean) reflects to the right of the critical line. A single application of the recurrence for the logarithmic derivative of Γ costs O(L). [LeftLog](../Windows/LeftLog.lean) uses the imported nonvanishing proof and keeps track of the difference between the logarithmic derivatives with and without a pole removed.
+* [Heights](../Windows/Heights.lean) chooses a sequence avoiding zeros on both horizontal sides, at fixed conductor. The polynomial bound there is sufficient because of exponential decay. [BoxLimit](../Windows/BoxLimit.lean) passes to the limit. [ResidueTail](../Windows/ResidueTail.lean) bounds the sum outside the closed common window by O_b(L), uniformly over all finite subsets.
+* [Explicit](../Windows/Explicit.lean) gives an error O_b(Xᵇ(L + |t|)) for all positive integers L and q ≤ X, |t| ≤ X. In particular the power of L in the stated range can be taken to be max(1,B)+1 with leading constant one for sufficiently large L. The original contour in the paper does not need the critical line input.

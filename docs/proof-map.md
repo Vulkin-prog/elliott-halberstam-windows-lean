@@ -11,7 +11,7 @@ A reduction counts as partial until every input has been proved in Lean.
 | 3.1 | Three Mellin profiles and normal approximation | [Proved](../Windows/Profiles.lean) · `lemma_3_1` |
 | 4.1 | Weighted progression estimates | Open |
 | 5.1 | Passage back to sharp intervals | Open |
-| 6.1 | Explicit formula in the common window | Open |
+| 6.1 | Explicit formula in the common window | [Proved](../Windows/Explicit.lean) · `lemma_6_1` with an explicit exponent |
 | 7.1 | Equivalence of the moments on any subset | Partial · [all adjacent moments](../Windows/Moments.lean) given the primitive pointwise bound |
 | 7.2 | Dyadic second moment | [Proved](../Windows/Diagonal.lean) · `dyadic_second_moment` |
 | 8.1 | Fourier estimate for a union of cosets | Open |
