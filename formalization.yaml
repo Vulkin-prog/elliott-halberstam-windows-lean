@@ -1,0 +1,168 @@
+version: v0.4
+project:
+  name: A criterion for the Elliott–Halberstam conjecture using Dirichlet zeros in a common window
+  description: >-
+    The Elliott–Halberstam conjecture is equivalent to cancellation in a signed
+    sum over pairs of distinct primitive Dirichlet characters. At each test,
+    every zero lies in the same interval of ordinates, across all conductors.
+    For 0 < b < 1/4 its half-width is asinh(4/(exp(b/2)−1))/π. The centre
+    varies on a finite grid. A fixed sequence of b tending to zero suffices.
+    A bound for just one b gives maximal distribution at all levels below
+    (1−b)/(1+π(exp(b/2)−1)−b). We prove a second equivalence for products of
+    any fixed positive even length after excluding small-conductor relations.
+    Both signed estimates remain open.
+    A Gaussian covariance formula at two real heights shows the size of the
+    individual zero sums. We prove that a positive proportion are large,
+    and bound from below the mass left after taking absolute values of the
+    products. The proof includes an asymptotic large sieve for arbitrary
+    coefficients on primes up to Q^1.001, with primitive conductors in (Q/2,Q].
+    We also determine the exact limiting half-width for bounded holomorphic
+    functions satisfying the specified strip boundary bounds. This last result
+    concerns those bounds alone. The Lean proofs use a separately verified
+    Dirichlet nonvanishing theorem, with no additional analytic axiom.
+  authors:
+    - name: Brice Pouly
+      github: Vulkin-prog
+      orcid: "0009-0008-8491-2467"
+  responsible_maintainers:
+    - name: Brice Pouly
+      github: Vulkin-prog
+      orcid: "0009-0008-8491-2467"
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N13, 11M26, 11N35, 11L40]
+sources:
+  - title: A criterion for the Elliott–Halberstam conjecture using Dirichlet zeros in a common window
+    authors:
+      - name: Brice Pouly
+        github: Vulkin-prog
+        orcid: "0009-0008-8491-2467"
+    id: https://doi.org/10.5281/zenodo.25484619
+    type: paper
+    relationship: formalizes
+    location: >-
+      First edition, also Hexagon 2612.05418v1. All fourteen numbered
+      theorems, propositions and lemmas in Sections 1–8, 10–11 and 13.
+      Sections 9 and 12 supply parts of the proofs of Theorems 2.1 and 2.2.
+    license: CC-BY-4.0
+    note: >-
+      We give a finite proof of Proposition 5.1 using one scale.
+      The proof of Lemma 8.1 handles translated cosets. The converse to
+      Proposition 13.1 and the intermediate strip bounds were obtained during
+      formalization. See the README for differences from the printed proof.
+  - title: A conjecture in prime number theory
+    authors: [P. D. T. A. Elliott, H. Halberstam]
+    id: https://zbmath.org/0238.10030
+    type: paper
+    relationship: background
+    note: The conjecture under study, in the von Mangoldt form of Section 1 of the first source.
+  - title: "Pair correlation of zeros of Dirichlet L-functions: a possible path towards the conjectures of Chowla, Elliott–Halberstam and Montgomery"
+    authors: [N. Kandhil, A. Languasco, P. Moree]
+    id: https://doi.org/10.1007/s00208-026-03383-y
+    type: paper
+    relationship: background
+    location: Conjecture 2 and Theorem 4, arXiv 2411.19762v2.
+    note: Earlier criterion with class-dependent phases and a sharp cutoff.
+  - title: Dirichlet pair correlation, cutoff obstructions and primes in progressions
+    authors: [A. Henriksson]
+    id: https://doi.org/10.5281/zenodo.25337657
+    type: paper
+    relationship: background
+    location: Theorems 1, 1A and 4.
+    note: Obstruction for sharp cutoffs and an earlier sufficient criterion with Gaussian weights.
+  - title: Asymptotic large sieve
+    authors: [J. B. Conrey, H. Iwaniec, K. Soundararajan]
+    id: https://arxiv.org/abs/1105.1176v1
+    type: paper
+    relationship: background
+    location: Theorems 2.2–2.4.
+    note: Comparison with smooth conductor weights in Section 10.
+  - title: A spectral resolution of the large sieve
+    authors: [Olivier Ramaré]
+    id: https://doi.org/10.24033/bsmf.2907
+    type: paper
+    relationship: background
+    location: Theorems 1.2 and 10.2, arXiv 2303.04409v2.
+    note: Comparison for additive phases and prime support in Sections 10 and 11.
+  - title: Lower bounds for the variance of primes at individual moduli
+    authors: [Brice Pouly]
+    id: https://doi.org/10.5281/zenodo.25442185
+    type: paper
+    relationship: background
+    note: Earlier work on character sums, also the source of the pinned Lean library below.
+related_formalizations:
+  - id: https://doi.org/10.5281/zenodo.25484619
+    relationship: independent
+    note: >-
+      The first edition describes a Lean 4.35.0 supplement SignedUnion.lean
+      for the subgroup case of Lemma 8.1. Here the argument is reimplemented
+      for arbitrary translates, including the sharper one-coset bound.
+  - id: https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce
+    relationship: builds-on
+    note: >-
+      Brice Pouly, PALOMAR-2026-12-22-000089 v1. Direct Lake dependency.
+      We use large sieve bounds, finite character identities, estimates for
+      prime sums, the analytic libraries and the proof of nonvanishing.
+      The individual variance lower bound is not an assumption here.
+  - id: https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785
+    relationship: builds-on
+    note: >-
+      Through the prime variance project. The analytic input comes from that
+      port. No result on affine correlations is required.
+  - id: https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/ed8973cdab5372e520a9be0f301d96791eddc615
+    relationship: builds-on
+    note: >-
+      Anthropic's readable version of Levent Alpöge's nonvanishing proof,
+      via the previous two projects. The imported theorem is New.grh.
+  - id: https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d
+    relationship: builds-on
+    note: >-
+      Via the prime variance project. Rahil Banthia's analytic bridge supplies
+      contour and logarithmic derivative estimates. Chowla is not an input.
+  - id: https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23
+    relationship: builds-on
+    note: >-
+      Zeta23 supplies local zero counts and analytic multiplicities. We give
+      a separate explicit formula for this noncompact weight.
+  - id: https://github.com/QuantQJ/palomar-lfunction-gaussian/tree/73b9ecfb367dcd9c69871c92d18b116e121663e8
+    relationship: builds-on
+    note: >-
+      The version of Zeta23 in the prime variance dependency was adapted from
+      James Campbell Ross Stuart Kerr's port in PALOMAR-2026-12-06-000030 v1.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      models: [OpenAI GPT-6]
+      tool_setup: Lean 4.37.1 and Mathlib v4.37.1 at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+      prompting_notes: >-
+        Brice Pouly chose the paper, specified the toolchain and requested one
+        public formalization with a record of changes. Codex designed and
+        implemented the Lean proofs, integrated prior work, checked statement
+        alignment and prepared the documentation and metadata.
+  notes: >-
+    The paper also discloses substantial assistance from OpenAI Codex (GPT-6)
+    in its arguments, writing and checks. No independent human verification
+    of the informal or formal proofs is claimed.
+review:
+  status: agent-reviewed
+  notes: >-
+    The same agent checked the source statements against the two modules,
+    including signs, normalizations, quantifier order, endpoints, parameter
+    ranges, compiled dependencies, allowed axioms and rendering.
+scope: >-
+  One comparison of 29 theorems in CommonWindow covers all 14 numbered results,
+  supporting identities, examples and the converse for the strip class.
+  The permitted axioms are propext, Classical.choice and Quot.sound.
+known_gaps:
+  - >-
+    Neither signed estimate is proved. Both are equivalent to the open
+    Elliott–Halberstam conjecture when required for all admissible b.
+    The converse in the strip problem alone gives no new zero criterion.
+  - >-
+    The formalization proves the statements by partly different methods.
+    Fifteen compared declarations use a Lean proof of Dirichlet nonvanishing.
+    In particular the proofs of the lower range in Proposition 4.1 and the
+    bounds in Lemmas 6.1 and 7.2 use stronger inputs than the printed proofs.
+    The README distinguishes the two routes and records the conventions.

@@ -1,6 +1,6 @@
 name = "EHWindows"
 version = "0.1.0"
-defaultTargets = ["Windows"]
+defaultTargets = ["WindowSolution"]
 
 [[require]]
 name = "mathlib"
@@ -14,4 +14,12 @@ rev = "ee507c1dca1c2d8ad825ade691d9069d1abea1ce"
 
 [[lean_lib]]
 name = "Windows"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "WindowChallenge"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "WindowSolution"
 leanOptions = { autoImplicit = false }

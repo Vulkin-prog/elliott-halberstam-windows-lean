@@ -1,0 +1,40 @@
+{
+  "challenge_module": "WindowChallenge",
+  "solution_module": "WindowSolution",
+  "theorem_names": [
+    "CommonWindow.finiteWindow",
+    "CommonWindow.onLine",
+    "CommonWindow.pairs",
+    "CommonWindow.pairsAlong",
+    "CommonWindow.illustration",
+    "CommonWindow.halfWidth",
+    "CommonWindow.tuples",
+    "CommonWindow.tuplesAlong",
+    "CommonWindow.fixedLevel",
+    "CommonWindow.distinct",
+    "CommonWindow.primeExample",
+    "CommonWindow.covariance",
+    "CommonWindow.largeValues",
+    "CommonWindow.absoluteLower",
+    "CommonWindow.absoluteUpper",
+    "CommonWindow.profiles",
+    "CommonWindow.convergence",
+    "CommonWindow.forward",
+    "CommonWindow.reverse",
+    "CommonWindow.explicitFormula",
+    "CommonWindow.moments",
+    "CommonWindow.dyadicMoment",
+    "CommonWindow.cosets",
+    "CommonWindow.primeSieve",
+    "CommonWindow.diagonal",
+    "CommonWindow.compression",
+    "CommonWindow.projection",
+    "CommonWindow.necessaryWidth",
+    "CommonWindow.optimalWidth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
