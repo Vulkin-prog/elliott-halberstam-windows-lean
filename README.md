@@ -6,7 +6,7 @@ How much information on zeros is needed to recover the distribution of primes in
 
 [Read the 29 statements](WindowChallenge.lean) · [See the proofs](WindowSolution.lean) · [Find a result by number](docs/proof-map.md) · [Changes from the paper](docs/changes.md)
 
-**Supplementary branch** · [Shorter windows for Theorems 1.1, 2.1 and 2.2](ProofNotes/README.md). These additions are separate from the 29 Comparator statements on the main branch.
+**Supplementary branch** · [Shorter windows for Theorems 1.1, 2.1 and 2.2](ProofNotes/README.md). [Alternative proofs following the paper](Direct/README.md). These additions are separate from the 29 Comparator statements on the main branch.
 
 ## The pair criterion
 

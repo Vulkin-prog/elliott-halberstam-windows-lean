@@ -27,3 +27,7 @@ leanOptions = { autoImplicit = false }
 [[lean_lib]]
 name = "ProofNotes"
 leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Direct"
+leanOptions = { autoImplicit = false }

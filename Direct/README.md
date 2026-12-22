@@ -1,0 +1,31 @@
+# Checking the proofs from the paper
+
+The [first edition](https://doi.org/10.5281/zenodo.25484619) does not assume Dirichlet GRH. Some earlier Lean proofs on this repository use `New.grh` as a proved theorem. The files here give additional proofs. They use the same definitions in `EHWindow`. The extra proofs belong to the namespace `EHWindow.Direct`.
+
+## Lemma 6.1
+
+[Explicit](Explicit.lean) proves `lemma_6_1` by shifting the Mellin integral to the exact line $\Re s=-1/25$ in the paper. It treats the conductor-one case, all primitive characters, both endpoints and the analytic multiplicities. Before restricting the heights to powers of the logarithm, the error is bounded by
+
+$$
+C_b X^b(L+|t|),\qquad 1\le L,\quad q\le X,\quad |t|\le X.
+$$
+
+* [Symmetry](Symmetry.lean) uses the functional equation on a primitive character. [Origin](Origin.lean) proves that a zero at the origin must be simple. The value in the zeta case is $-1/2$.
+* [Arch](Arch.lean) and [ArchBound](ArchBound.lean) move the gamma factor by two before taking the logarithmic derivative. [LogEdge](LogEdge.lean) uses absolute convergence at $26/25$. [FixedEdge](FixedEdge.lean) proves the elementary lower bound $49/50$ for the denominator at $-1/25$ by completing the square.
+* [Integral](Integral.lean) gives the vertical bound. [Heights](Heights.lean) and [Limit](Limit.lean) reflect suitable height estimates on the right half of the strip, keeping all real parts instead of restricting to a line. [Rectangle](Rectangle.lean) and [Residues](Residues.lean) account for every zero and the possible pole, using Zeta23.
+
+The compiled proof of `lemma_6_1` does not refer to `New.grh`. It uses `ErdosGRH.integral_vertical_eq_of_strip` from [PrimeBridge's contour library](https://github.com/Vulkin-prog/prime-variance-lean/blob/ee507c1dca1c2d8ad825ade691d9069d1abea1ce/ErdosGRH/Bridge/ContourShift.lean) for a Mellin shift. This is a theorem for analytic functions with decay on a strip. It assumes no nonvanishing conjecture.
+
+## Running the checks
+
+From the repository root with Lean and Mathlib 4.37.1 run
+
+~~~sh
+lake exe cache get
+lake build Direct
+python3 scripts/direct.py
+~~~
+
+The [audit](../scripts/direct.py) checks axioms and traverses references in the compiled proofs and definitions from the project and its prime variance dependency. Importing a module for definitions can bring unrelated facts into the environment. The check follows the actual proof terms, including transitive references. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+These supplements leave the statements and proof terms in the Comparator selection at `41bade9` unchanged. The credits and Apache 2.0 licence from the main project apply. OpenAI Codex (GPT-6) developed and checked the supplemental proofs under the direction of Brice Pouly.
