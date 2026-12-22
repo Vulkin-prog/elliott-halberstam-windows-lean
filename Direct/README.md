@@ -30,6 +30,16 @@ The compiled proof of `lemma_6_1` does not refer to `New.grh`. It uses `ErdosGRH
 * [Family](Family.lean) works in the Euclidean norm with weights $1/\varphi(q)$. [LogBlocks](LogBlocks.lean), [Stair](Stair.lean) and [TwoNorms](TwoNorms.lean) estimate the two block costs on the lines $\Re s=1/2$ and $\Re s=1$. Both exponential profiles have bounded sums, even when the centre moves between blocks.
 * The interval $U<q\le 2U$ excludes conductor one for $U\ge1$. On the remaining characters, the normalized error in replacing the sum over zeros by a finite polynomial is at most $1/L$ for all sufficiently large $L$, uniformly in the parameters of the lemma.
 
+## Theorem 1.1 and Propositions 4.1 and 5.1
+
+[Pairs](Pairs.lean) proves both directions, the sequence formulation and the fixed-level implication. Neither a zero-location hypothesis nor the proof of such a result in the prime variance dependency enters these proofs. The equivalence leaves the signed estimate open.
+
+* [Level](Level.lean) uses Bombieri–Vinogradov in its maximal form from the [adaptation of GoldbachLean](../THIRD_PARTY/goldbach-lean/CHANGES.md). [Sharp](Sharp.lean) chooses a maximizing class separately at the selected endpoint for each modulus. A fixed power margin absorbs the logarithm in the level, and the implied constant can be absorbed by raising the saving exponent by one.
+* [Forward](Forward.lean) passes through finite Abel summation. [Reverse](Reverse.lean) uses the single-scale approximation of the endpoints. The sharp estimate at modulus one is used to undo the centering.
+* [Mean](Mean.lean) identifies the diagonal with the average over reduced classes. Thus it is bounded by the maximum of the complete square. This treats the low moduli by Lemma 7.1. Above $\sqrt X$, [High](High.lean) sums Lemma 7.2 over at most $2L$ dyadic intervals to give
+  $\sum_{\sqrt X<q\le Q}\frac{V_2(q)}{q\varphi(q)}\le L^4$
+  for sufficiently large $L$, where $V_2(q)=\sum_{\chi}^*|Z_\chi(t)|^2$. Multiplication by $Q$ gives every required logarithmic saving. [Diagonal](Diagonal.lean) completes the argument for any subfamily.
+
 ## Running the checks
 
 From the repository root with Lean and Mathlib 4.37.1 run
@@ -40,6 +50,6 @@ lake build Direct
 python3 scripts/direct.py
 ~~~
 
-The [audit](../scripts/direct.py) checks axioms and traverses references in the compiled proofs and definitions from the project and its prime variance dependency. Importing a module for definitions can bring unrelated facts into the environment. The check follows the actual proof terms, including transitive references. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [audit](../scripts/direct.py) checks axioms and traverses references in the compiled proofs and definitions from the project, the adapted Bombieri–Vinogradov proof and the prime variance dependency. Importing a module for definitions can bring unrelated facts into the environment. The check follows the actual proof terms, including transitive references. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-These supplements leave the statements and proof terms in the Comparator selection at `41bade9` unchanged. The credits and Apache 2.0 licence from the main project apply. OpenAI Codex (GPT-6) developed and checked the supplemental proofs under the direction of Brice Pouly.
+These supplements leave the statements and proof terms in the Comparator selection at `41bade9` unchanged. The credits and Apache 2.0 licence from the main project apply. The [additional credits](../THIRD_PARTY/goldbach-lean/NOTICE) cover the work of Steve Hubbard and the PrimeNumberTheoremAnd contributors. OpenAI Codex (GPT-6) developed and checked the supplemental proofs under the direction of Brice Pouly.

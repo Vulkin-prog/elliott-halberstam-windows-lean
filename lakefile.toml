@@ -31,3 +31,6 @@ leanOptions = { autoImplicit = false }
 [[lean_lib]]
 name = "Direct"
 leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "LeanLab"
