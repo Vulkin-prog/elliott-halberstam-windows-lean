@@ -10,6 +10,7 @@ from routes import ROOT, NONVANISHING, visit, path
 TARGETS = [
     "origin_simple", "den_left", "left_log", "full_heights",
     "residues", "explicit_window", "lemma_6_1",
+    "weighted_sieve", "stair_sum", "cut_measure", "cut_error", "dyadic_second_moment",
 ]
 
 def run(*cmd):

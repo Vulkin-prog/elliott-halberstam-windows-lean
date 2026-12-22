@@ -16,6 +16,14 @@ $$
 
 The compiled proof of `lemma_6_1` does not refer to `New.grh`. It uses `ErdosGRH.integral_vertical_eq_of_strip` from [PrimeBridge's contour library](https://github.com/Vulkin-prog/prime-variance-lean/blob/ee507c1dca1c2d8ad825ade691d9069d1abea1ce/ErdosGRH/Bridge/ContourShift.lean) for a Mellin shift. This is a theorem for analytic functions with decay on a strip. It assumes no nonvanishing conjecture.
 
+## Lemma 7.2
+
+[Dyadic](Dyadic.lean) proves `dyadic_second_moment` with exactly the logarithmic exponent two in the paper. It uses the direct proof of Lemma 6.1 above.
+
+* [WeightedSieve](WeightedSieve.lean) retains the factor $\varphi(q)/q$ from Parseval on the primitive Fourier coefficients. This gives the weighted multiplicative large sieve from the additive one without a logarithmic loss.
+* [Family](Family.lean) works in the Euclidean norm with weights $1/\varphi(q)$. [LogBlocks](LogBlocks.lean), [Stair](Stair.lean) and [TwoNorms](TwoNorms.lean) estimate the two block costs on the lines $\Re s=1/2$ and $\Re s=1$. Both exponential profiles have bounded sums, even when the centre moves between blocks.
+* The interval $U<q\le 2U$ excludes conductor one for $U\ge1$. On the remaining characters, the normalized error in replacing the sum over zeros by a finite polynomial is at most $1/L$ for all sufficiently large $L$, uniformly in the parameters of the lemma.
+
 ## Running the checks
 
 From the repository root with Lean and Mathlib 4.37.1 run
