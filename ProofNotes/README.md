@@ -12,7 +12,9 @@ T_{\rm strip}=\frac1\pi\operatorname{arsinh}\frac{\sqrt{e^{2(1-b)}-1}}{h},
 T_{\rm line}=\frac1\pi\operatorname{arcosh}\frac{e^{(1-b)/2}-1}{h}.
 $$
 
-For every $0<b<1/4$ we have $0<T_{\rm line}<T_{\rm strip}<T$. The equivalence of Theorem 1.1 holds throughout $[T_{\rm line},T]$, with the width fixed at each $b$ and common to all characters. The same is true along sequences of parameters tending to zero. A test at one fixed $b$ still implies every level strictly below $(1-b)/(1+d)$, with the endpoint supremum taken separately at each modulus.
+For every $0<b<1/4$ we have $0<T_{\rm line}<T_{\rm strip}<T$. The equivalences of Theorems 1.1 and 2.1 hold throughout $[T_{\rm line},T]$, with the width fixed at each $b$ and common to all characters. The same is true along sequences of parameters tending to zero. A test at one fixed $b$ still implies every level strictly below $(1-b)/(1+d)$, with the endpoint supremum taken separately at each modulus.
+
+Theorem 2.2 also holds throughout this interval of radii. Its covariance retains the same coefficient and Gaussian exponent. The large-values conclusion and both estimates for the absolute tuple mass hold with the same order of quantifiers.
 
 At $b=0.01$ the half-widths satisfy $2.197<T_{\rm strip}<2.198$ and $1.764<T_{\rm line}<1.765$. The second gives a full interval shorter than $3.53$ at the same example level $0.98434$. In each case **the signed estimate is open**.
 
@@ -43,6 +45,10 @@ $$
 
 This saves any fixed power of $L$, uniformly in both height and class. For each positive integer $r$ the inequality $u^{2r}\le 2^{2r}(v^{2r}+|u-v|^{2r})$ and its reverse with $u,v$ exchanged transfer the complete moment estimates on arbitrary subsets. The diagonal remains negligible by the original diagonal estimate and the same two-term bound for each character. Removing it transfers the signed pair criterion.
 
+For the exclusions in Theorem 2.1, the new Fourier maximum satisfies the same bound up to a further power of $L$, and the second norm is at most $O_b(\sqrt q L)$ using the proved location of the zeros. Apply Lemma 8.1 on the unchanged union of subgroups. The complete moment comparison then gives the equivalence after deletion of the forbidden tuples.
+
+For Theorem 2.2 the change in each zero sum saves every power of $L$. Both sums have modulus $O_b(L)$. Telescoping products transfers this saving to each pair of heights and each fixed tuple. There are at most $Q^2$ characters in the band. At a modulus $q$ there are at most $\varphi(q)^{2r}$ primitive tuples before exclusions. Thus the changes in the normalised covariance and the absolute tuple mass are respectively $O_{b,A}(L^{-A})$ and $O_{b,r,A}(Q^{2r}L^{-A})$ for each fixed $A$, uniform for $|t|,|s|\le X/2$. Every old large value still qualifies after halving the positive threshold.
+
 Proposition 13.1 concerns a uniform bound for $F$ itself at and beyond the cutoff. Here it is enough to bound $X^{\rho-1/2}F(\rho-it)$ at discarded zeros. In particular the line result imposes no small-tail condition on either boundary. It gives no claim of optimality for the zero criterion.
 
 ## Lean proofs
@@ -51,6 +57,8 @@ Proposition 13.1 concerns a uniform bound for $F$ itself at and beyond the cutof
 * [Change](Change.lean), [Powers](Powers.lean) and [Energy](Energy.lean) control the class sum, complete even powers and diagonal.
 * [Pairs](Pairs.lean) proves `EHWindow.Short.Stable.transfer` using just the stability and diagonal bounds. It proves `pairs_edge` and `pairs_line` by composing with the previous formalisation. Both full proofs in Lean therefore reach `New.grh`. For the strip radius the **additional** proof works with the original printed inputs.
 * [Decimal](Decimal.lean) and [Savings](Savings.lean) prove the numerical intervals and both limits.
+* [Even](Even.lean) gives the equivalence for products of even length and its sequence and fixed-level versions. [Removal](Removal.lean) is a coefficient-independent form of the deletion estimate.
+* [Covariance](Covariance.lean) and [Mass](Mass.lean) give the two error estimates and all four conclusions of Theorem 2.2 at each shorter radius. The final statement is `EHWindow.Short.theorem_2_2`.
 
 Build with Lean and Mathlib 4.37.1. From the repository root run
 

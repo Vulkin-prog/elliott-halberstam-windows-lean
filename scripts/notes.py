@@ -17,6 +17,8 @@ def main():
         "pairs_line":True, "pair_family":True, "pair_sequence_short":True,
         "edge_decimal":False, "line_decimal":False, "shorter_example":True,
         "edge_limit":False, "line_limit":False,
+        "union_removal":False, "excluded_max":False, "Stable.peak_bound":False, "Stable.transfer_many":True, "tuples_line":True, "tuples_edge":True, "tuple_sequence_short":True, "fixed_tests_short":True,
+        "product_error":False, "Stable.small":False, "Stable.mixed":True, "Stable.large_values":True, "Stable.total_change":True, "theorem_2_2":True,
     }
     names = {"EHWindow.Short."+n: b for n,b in targets.items()}
     text = (ROOT / 'scripts/DependencyAudit.lean').read_text()
