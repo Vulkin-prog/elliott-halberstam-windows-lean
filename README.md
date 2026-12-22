@@ -89,6 +89,6 @@ python3 scripts/routes.py --json
 
 [WindowChallenge](WindowChallenge.lean) imports only Mathlib. Its 29 proof placeholders specify the mathematical claims for one [Comparator configuration](comparator.json). [WindowSolution](WindowSolution.lean) imports [Windows](Windows.lean) privately, repeats the statements and definitions and supplies all proofs. The two modules are checked separately. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The specification exceeds the preferred 300 lines so that all definitions and results remain readable in one comparison.
 
-The local checks compare the source statements, build both modules, inspect axioms and trace the references to the imported proof. The separate [manual Palomar workflow](.github/workflows/palomar.yml) runs the full mechanical preflight on a chosen commit. This job has read-only access and cannot submit or register the result.
+The local checks compare the source statements, build both modules, [compare compiled constants](scripts/Constants.lean), inspect axioms and trace the references to the imported proof. The separate [manual Palomar workflow](.github/workflows/palomar.yml) runs the full mechanical preflight on a chosen commit. This job has read-only access and cannot submit or register the result.
 
 New code and documentation are under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [first edition](https://doi.org/10.5281/zenodo.25484619) retains its CC BY 4.0 licence.

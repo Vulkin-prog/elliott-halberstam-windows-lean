@@ -209,3 +209,9 @@ The sufficiency proof enforces the exact ceilings $X^b,1$ on the edges, includin
 ## §3. Recovering the Mellin transform
 
 [MellinIdentity](../Windows/MellinIdentity.lean) checks both directions of (3.3) and the display immediately following it. The inverse transform is independent of the vertical line. For the forward direction, one can move $1/50$ in either direction at every $\sigma \in [-1/25,1+1/100]$. This gives an integrable exponential majorant for the logarithmic profile on that line. Fourier inversion then gives the stated Mellin transform of $W_t$, including the two endpoints. Nonvanishing of the right side rules out a divergent integral under Lean's integral convention.
+
+## The projection in §11 and the first comparison
+
+The first [preflight](https://github.com/Vulkin-prog/elliott-halberstam-windows-lean/actions/runs/51142375985) compiled both files. Comparator found a difference in `CommonWindow.space._proof_4`. Lean used different paths to the normed ring structure on the complex numbers in the two import environments. The type and value of the subspace definition agreed. The values of three generated closure proofs differed.
+
+The public definition now uses the complex span of the restricted phases. [Span](../Windows/Span.lean) proves equality with the submodule presented by coefficients and equality of the resulting projections. The frequency set, blocks, operator and estimates are unchanged. [Constants](../scripts/Constants.lean) checks both the exported declarations and their full local versions. It compares all types and the values of definitions and generated auxiliary theorems, excluding the bodies of the selected statements.

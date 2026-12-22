@@ -523,23 +523,13 @@ def spectrum (D : ℕ) :=
 /-- Additive phase at frequency x and integer n. -/
 def tone (x : ℚ) (n : ℕ) := Complex.exp (↑(n*(x:ℝ)) * (2 * Real.pi * Complex.I))
 
-/-- Linear combination of the selected phases. -/
-def synth (D : ℕ) (b : ℚ → ℂ) (n : ℕ) :=
-  ∑ x ∈ spectrum D, b x * tone x n
-
 /-- Hilbert space of complex vectors indexed by a finite block. -/
 abbrev VectorOn (s : Finset ℕ) := EuclideanSpace ℂ ↥s
 
-/-- The subspace spanned by the phases on a block. -/
-def space (D : ℕ) (s : Finset ℕ) : Submodule ℂ (VectorOn s) where
-  carrier := { v | ∃ b : ℚ → ℂ, ∀ n : ↥s, v n = synth D b n }
-  zero_mem' := ⟨0,fun _ => by simp [synth]⟩
-  add_mem' := by
-    rintro u v ⟨a,ha⟩ ⟨b,hb⟩
-    exact ⟨a+b,fun n => by simp [ha,hb,synth,add_mul,sum_add_distrib]⟩
-  smul_mem' := by
-    rintro c u ⟨b,hb⟩
-    exact ⟨c • b,fun n => by simp [hb,synth,mul_sum,mul_assoc]⟩
+/-- The subspace spanned by the restricted phases with denominator at most D. -/
+def space (D : ℕ) (s : Finset ℕ) : Submodule ℂ (VectorOn s) :=
+  Submodule.span ℂ ((fun x : ℚ => (WithLp.toLp 2 (fun n : ↥s => tone x n) : VectorOn s)) ''
+    (spectrum D : Set ℚ))
 
 /-- Projection on each length H block of positive integers for D = 2P⁷. -/
 def project (P H : ℕ) (f : ℕ → ℂ) (n : ℕ) : ℂ :=
@@ -568,6 +558,9 @@ theorem compression {Q : ℝ} {M P H : ℕ} (h : Compatible Q M P H) (f g : ℕ 
       1060*Q^2/P * √(mass M f) * √(mass M g) := by
   obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := h
   have hh : EHWindow.Sieve.Level Q M P H := ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩
+  have hp (u : ℕ → ℂ) : project P H u = EHWindow.Sieve.projectP P H u :=
+    EHWindow.Sieve.projected_span P H u
+  rw [hp f, hp g]
   exact EHWindow.Sieve.lemma_11_1 hh f g
 
 /-- Lemma 11.2. The projection of a vector supported on the larger primes. -/
@@ -577,6 +570,9 @@ theorem projection {Q : ℝ} {M P H : ℕ} (h : Compatible Q M P H) {f : ℕ →
       2400*ztwo * (Real.log (2*(P:ℝ)) / Real.log Q) * mass M f := by
   obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := h
   have hh : EHWindow.Sieve.Level Q M P H := ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩
+  have hp (u : ℕ → ℂ) : project P H u = EHWindow.Sieve.projectP P H u :=
+    EHWindow.Sieve.projected_span P H u
+  rw [hp f]
   exact EHWindow.Sieve.lemma_11_2 hh hf
 
 /-! ## Necessary and sufficient half-widths in the strip problem -/
