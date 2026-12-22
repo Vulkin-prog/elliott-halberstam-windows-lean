@@ -99,3 +99,7 @@ A second application of Cauchy's inequality gives the negligible primitive momen
 `cost_exponential` gives any fixed exponential coefficient strictly below $1/2$ in place of $1/3$, absorbing any fixed power of the divisor count in the estimate. On the proved critical line we have the pointwise bound $V_q \ll_b \sqrt q L$ throughout the height range. This cancels the inverse square root of the modulus directly, avoiding a dyadic summation.
 
 The equivalence itself holds for **all** $0<\alpha<\theta$ and each fixed positive integer $r$. The restriction $\theta<1$ in the paper guarantees that the conductor cutoff grows and removes repetitions and characters of small order. When $\theta\ge1$ the cutoff on the retained range is below one and the test keeps all primitive tuples. Theorems `many_sufficient` and `many_sequence` also cover the maximum over sharp endpoints and the sequence version. `many_often` only requires such tests arbitrarily close to zero.
+
+## §11. Projection and complete periods
+
+`Projection.project` (declaration `EHWindow.Sieve.project`) uses the Hilbert space orthogonal projection on each block. Orthogonality to each rational phase implies cancellation on every residue class with a permitted modulus. The nested argument uses the orthogonality of the finer residual on coarser blocks. A complete period of a nonconstant rational phase sums to zero. This bounds the Gram error by the product of the number of frequencies and the square of the maximum denominator, including on translated blocks.

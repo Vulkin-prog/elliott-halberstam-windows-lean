@@ -62,3 +62,8 @@ public import Windows.Exceptional
 public import Windows.Cost
 public import Windows.ExclusionError
 public import Windows.ManyCriterion
+public import Windows.Fractions
+public import Windows.Tones
+public import Windows.Segments
+public import Windows.Gram
+public import Windows.Projection
