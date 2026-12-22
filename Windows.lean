@@ -141,3 +141,6 @@ public import Windows.Supremum
 public import Windows.Printed
 public import Windows.InnerArc
 public import Windows.Extremal
+public import Windows.Lengths
+public import Windows.CriticalFormula
+public import Windows.Example

@@ -191,3 +191,11 @@ $$
 $$
 
 The sufficiency proof enforces the exact ceilings $X^b,1$ on the edges, including the stated gains on both tails. At the centre, a factor $e^{-1}$ below the supremum suffices. For fixed width at the threshold the central value may have modulus as close to one as desired. The choices $a=0$ and $a=b+1$ settle both lower bounds in §13. No priority claim is made.
+
+## Phases, lengths and the numerical illustration
+
+[CriticalFormula](../Windows/CriticalFormula.lean) checks (1.4) for a point on the critical line. It proves finiteness of the closed window with positive multiplicities and a linear bound on the number of terms, valid on the full polynomial height interval. The tests themselves still sum over the open critical strip.
+
+[Lengths](../Windows/Lengths.lean) evaluates the constant terms after subtracting $\log(1/b)/\pi$ from the half-widths. The limit for $T$ in (1.1) is $\log(16)/\pi$. For the two lower bounds of §13 the limits are $\log(4/\pi)/\pi$ and $\log(8/\pi)/\pi$.
+
+[Example](../Windows/Example.lean) checks the decimal claims in §1 by rational bounds for $\pi$ and Taylor estimates. At $b=1/100$ the half-width is below $2.35$, the exponent $d$ lies between $0.005747$ and $0.005748$, and the limiting level is strictly between $0.984342$ and $0.984343$. The conclusion at level $0.98434$ requires the signed pair estimate at this $b$.
