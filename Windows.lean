@@ -56,3 +56,6 @@ public import Windows.CosetUnion
 public import Windows.PowerKernel
 public import Windows.Relations
 public import Windows.Tuples
+public import Windows.Omega
+public import Windows.OmegaTail
+public import Windows.Exceptional

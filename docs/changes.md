@@ -87,3 +87,9 @@ The finite Fourier argument applies to the character group of a finite commutati
 ## §9. Character relations
 
 `PowerKernel` bounds the fibres of all nonzero signed powers through the structure theorem for finite abelian groups. `Relations.free_iff` (declaration `EHWindow.free_iff`) identifies the complement of the union with the strict conductor tests. `Slots r` uses two ordered copies of `Fin r`. Primitivity is imposed by zeroing the coefficients, which accounts for tuples with any imprimitive entry even when the forbidden family is empty. `excluded_max` controls the difference of the two maxima with the exact finite cost before any asymptotic simplification.
+
+## §9. Exceptional moduli
+
+The proof of `exceptional_sum` uses no prime Euler product. If $n=d^2m$ with $m$ squarefree and $c=(\log 2)/4$, then $e^{c\Omega(n)}\le\sqrt d\,\tau(m)$. Hence the harmonic sum of this exponential weight up to $X$ is at most $\zeta(3/2)(1+\log X)^2$. The weight and its logarithmic exponent differ from the Mertens estimate in §9.1. Both give the required saving for every fixed power of $L$. The shift $p-1$ is handled by a witness for each bad modulus and the exact identity
+$\Omega(\varphi(q))+\omega(q)=\Omega(q)+\sum_{p\mid q}\Omega(p-1)$.
+A second application of Cauchy's inequality gives the negligible primitive moment.
