@@ -1,0 +1,8 @@
+Dirichlet zeros in a common window
+Mathematical work by Brice Pouly, DOI 10.5281/zenodo.25484619.
+New Lean proofs and documentation prepared by OpenAI Codex (GPT-6).
+Lean and Mathlib 4.37.1.
+
+The prime variance development of Brice Pouly (Apache 2.0) is a pinned
+Lake dependency. Its NOTICE and THIRD_PARTY files describe upstream work.
+https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce

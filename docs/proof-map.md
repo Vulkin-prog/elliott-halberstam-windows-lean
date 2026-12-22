@@ -1,0 +1,23 @@
+# Statement map
+
+The numbering follows the [published first edition](https://doi.org/10.5281/zenodo.25484619).
+A reduction counts as partial until every input has been proved in Lean.
+
+| Source | Statement | Status |
+|---|---|---|
+| 1.1 | Pair criterion, including the sequence of levels | Open |
+| 2.1 | Criterion with conductor exclusions and even moments | Open |
+| 2.2 | Covariance, large values and absolute mass | Open |
+| 3.1 | Three Mellin profiles and normal approximation | Open |
+| 4.1 | Weighted progression estimates | Open |
+| 5.1 | Passage back to sharp intervals | Open |
+| 6.1 | Explicit formula in the common window | Open |
+| 7.1 | Equivalence of the moments on any subset | Open |
+| 7.2 | Dyadic second moment | Open |
+| 8.1 | Fourier estimate for a union of cosets | Open |
+| 10.1 | Asymptotic large sieve on primes | Open |
+| 11.1 | Compression onto blocks | Open |
+| 11.2 | Projection of prime-supported vectors | Open |
+| 13.1 | Necessary half-width under boundary bounds | Open |
+
+[Scales.lean](../Windows/Scales.lean) contains (1.1), (1.2) for the transform, the finite grid, the two normalisations and the limit of the level.

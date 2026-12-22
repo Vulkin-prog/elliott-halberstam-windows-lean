@@ -1,0 +1,17 @@
+name = "EHWindows"
+version = "0.1.0"
+defaultTargets = ["Windows"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[require]]
+name = "PrimeVariance"
+git = "https://github.com/Vulkin-prog/prime-variance-lean.git"
+rev = "ee507c1dca1c2d8ad825ade691d9069d1abea1ce"
+
+[[lean_lib]]
+name = "Windows"
+leanOptions = { autoImplicit = false }
