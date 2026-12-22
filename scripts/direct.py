@@ -14,6 +14,7 @@ TARGETS = [
     "imprimitive_formula", "max_transfer", "primitive_bound", "lemma_7_1", "transfer_close", "weighted_iff_primitive", "zeta_gap", "Z_one", "weighted_one", "weighted_iff_discrete",
     "max_of_BV", "max_below_half", "point_below_half", "maximal_one", "proposition_4_1", "weighted_low", "proposition_5_1", "primitive_parseval", "high_energy", "diagonal_saves", "pair_iff_primitive", "weighted_forward", "weighted_reverse", "even_moment", "theorem_1_1", "pair_criterion", "pair_sequence", "pairs_often", "pair_sufficient", "eh_maximal",
     "sqrt_cost", "penalty_sum", "exclude_uniform", "exclusion_equiv", "retained_primitive", "pair_iff_many", "theorem_2_1", "tuple_criterion", "tuple_sequence", "fixed_tests",
+    "prime_saving", "prime_scale", "precise_weight", "normal_pnt", "central_average", "full_average", "short_average", "prime_covariance", "prime_short", "zero_energy", "lift_inner", "full_correlation", "short_correlation", "poly_energy", "diag_controlled", "mixed_sieve", "als_controlled", "envelope_sum", "short_fourth", "approximation", "energy_at", "covariance", "zero_short", "short_lower", "positive_proportion", "mass_lower", "mass_upper",
 ]
 
 def run(*cmd):

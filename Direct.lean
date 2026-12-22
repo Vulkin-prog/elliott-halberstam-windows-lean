@@ -15,3 +15,6 @@ public import Direct.Diagonal
 public import Direct.Pairs
 public import Direct.Exclusion
 public import Direct.Tuples
+public import Direct.PNT
+public import Direct.Average
+public import Direct.Mass

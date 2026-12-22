@@ -44,6 +44,12 @@ The compiled proof of `lemma_6_1` does not refer to `New.grh`. It uses `ErdosGRH
 
 [Exclusion](Exclusion.lean) keeps $1+V_2(q)/q$ inside the sum. The elementary inequality $\sqrt{V_2(q)}\le \sqrt q\,(1+V_2(q)/q)$ suffices. On the retained moduli the sum of these factors with weights $1/\varphi(q)$ is at most $L^5$ eventually, by [High](High.lean) and the elementary totient sum. The exponentially small combinatorial cost absorbs this loss. The argument avoids a second use of Cauchy–Schwarz. [Tuples](Tuples.lean) combines the result with the estimate for exceptional moduli and the low range. It proves all the signed equivalences and the fixed-level implication.
 
+## Theorem 2.2
+
+[PNT](PNT.lean) deduces the prime number theorem with every fixed logarithmic saving from the conductor-one estimate used in [Level](Level.lean). It gives a uniform bound of $3$ in the prime sum approximation for the two intervals in §12. In the Abel integral it is important to keep the factors of the variable $u$ in the estimate of the prime number theorem and $1/u^2$ in the estimate of the derivative. This leaves an integral of $1/u$ and avoids losing the ratio of the two endpoints.
+
+[Average](Average.lean) propagates the estimate through the diagonal term, the sieve weights and the fourth moment of the short sum. [Mass](Mass.lean) uses the explicit formula above to compare the zero sum with the prime polynomial. It yields the uniform covariance estimate, the positive proportion of large values and both bounds for the absolute tuple sum. The estimates for the asymptotic large sieve and those for the count of zeros with multiplicity are shared by the two proofs.
+
 ## Running the checks
 
 From the repository root with Lean and Mathlib 4.37.1 run
