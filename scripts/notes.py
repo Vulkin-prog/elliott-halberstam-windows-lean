@@ -15,12 +15,18 @@ def main():
         "sample_limit":False, "prime_witness":False,
         "radii":False, "kernel_edge":False, "kernel_line":False,
         "stable_edge":False, "stable_line":True, "Stable.complete_iff":False,
-        "Stable.transfer":False, "fixed_level":True, "pairs_edge":True,
+        "Stable.transfer":False, "fixed_level":True, "pairs_edge":False,
         "pairs_line":True, "pair_family":True, "pair_sequence_short":True,
         "edge_decimal":False, "line_decimal":False, "shorter_example":True,
         "edge_limit":False, "line_limit":False,
-        "union_removal":False, "excluded_max":False, "Stable.peak_bound":False, "Stable.transfer_many":True, "tuples_line":True, "tuples_edge":True, "tuple_sequence_short":True, "fixed_tests_short":True,
-        "product_error":False, "Stable.small":False, "Stable.mixed":True, "Stable.large_values":True, "Stable.total_change":True, "theorem_2_2":True,
+        "union_removal":False, "excluded_max":False, "Stable.peak_bound":False, "Stable.transfer_many":False, "tuples_line":True, "tuples_edge":False, "tuple_sequence_short":True, "fixed_tests_short":True,
+        "product_error":False, "Stable.small":False, "Stable.mixed":True, "Stable.large_values":False, "Stable.total_change":True, "theorem_2_2":True,
+        "strip_iff":False, "strip_level":False, "strip_example":False,
+        "strip_pairs":False, "strip_pairs_along":False, "Stable.iff_test":False,
+        "cost_sum":False, "Stable.pay":False, "exclusion_equiv":False,
+        "many_strip_iff":False, "strip_fixed_tests":False, "strip_tuples":False,
+        "strip_tuples_along":False, "Stable.compare":False, "Stable.covariance":False,
+        "Stable.mass_lower":False, "Stable.mass_upper":False, "strip_theorem_2_2":False,
     }
     names = {"EHWindow.Short."+n: b for n,b in targets.items()}
     text = (ROOT / 'scripts/DependencyAudit.lean').read_text()

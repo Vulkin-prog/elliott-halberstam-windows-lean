@@ -156,5 +156,11 @@ theorem shorter_example :
     fixed_level hb le_rfl ((line_lt_edge hb).trans (edge_lt_T hb)).le h _
       (by linarith [level_example.1])⟩
 
+theorem strip_example :
+    2*edge (1/100) < 4.396 ∧ (Test (edge (1/100)) (1/100) → MaximalAt 0.98434) := by
+  have hb : Admissible (1/100) := by norm_num [Admissible]
+  exact ⟨by linarith [edge_decimal.2],fun h =>
+    strip_level hb le_rfl (edge_lt_T hb).le h _ (by linarith [level_example.1])⟩
+
 end
 end EHWindow.Short

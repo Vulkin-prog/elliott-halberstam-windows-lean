@@ -1,7 +1,7 @@
 module
 
 public import ProofNotes.Energy
-public import Windows.Printed
+public import Direct.Pairs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -81,7 +81,7 @@ theorem Stable.transfer (h : Stable b H) (hb : Admissible b)
       exact div_le_div_of_nonneg_right (pair_close ..) (φ_nn _)
 
 theorem Stable.iff_test (h : Stable b H) (hb : Admissible b) : PairEstimate b ↔ Test H b :=
-  h.transfer hb (diagonal_saves hb (Eventually.of_forall fun _ => Subset.refl _))
+  h.transfer hb (Direct.diagonal_saves hb (Eventually.of_forall fun _ => Subset.refl _))
 
 theorem test_iff (hb : Admissible b) (hu : line b ≤ H) (he : H ≤ T b) :
     PairEstimate b ↔ Test H b := (stable_line hb hu he).iff_test hb
@@ -89,30 +89,53 @@ theorem test_iff (hb : Admissible b) (hu : line b ≤ H) (he : H ≤ T b) :
 theorem fixed_level (hb : Admissible b) (hu : line b ≤ H) (he : H ≤ T b)
     (h : Test H b) : ∀ u, u < level b → MaximalAt u := by
   intro u hlt
-  exact maximalAt_iff.mpr (pair_sufficient hb
+  exact maximalAt_iff.mpr (Direct.pair_sufficient hb
     (pairEstimate_iff.mp ((test_iff hb hu he).mpr h)) u hlt)
 
 /-- A family of radii chosen independently of L, t, q and the class. -/
 theorem pair_family {w : ℝ → ℝ} (hw : ∀ b, Admissible b → line b ≤ w b ∧ w b ≤ T b) :
     ElliottHalberstam ↔ ∀ b, Admissible b → Test (w b) b :=
-  pair_criterion.trans (forall_congr' fun b =>
+  Direct.pair_criterion.trans (forall_congr' fun b =>
     forall_congr' fun hb => test_iff hb (hw b hb).1 (hw b hb).2)
 
 theorem pair_sequence_short {w : ℝ → ℝ}
     (hw : ∀ b, Admissible b → line b ≤ w b ∧ w b ≤ T b)
     {β : ℕ → ℝ} (ht : Tendsto β atTop (𝓝 0)) (ha : ∀ n, Admissible (β n)) :
     ElliottHalberstam ↔ ∀ n, Test (w (β n)) (β n) :=
-  (pair_sequence ht ha).trans (forall_congr' fun n =>
+  (Direct.pair_sequence ht ha).trans (forall_congr' fun n =>
     test_iff (ha n) (hw _ (ha n)).1 (hw _ (ha n)).2)
 
 /-- The edge-radius estimate on each discarded zero is valid on the entire strip. -/
 theorem pairs_edge : ElliottHalberstam ↔ ∀ b, Admissible b → Test (edge b) b :=
-  pair_criterion.trans (forall_congr' fun _ => forall_congr' fun hb =>
+  Direct.pair_criterion.trans (forall_congr' fun _ => forall_congr' fun hb =>
     (stable_edge hb le_rfl (edge_lt_T hb).le).iff_test hb)
 
 /-- The smaller line radius uses the imported proof of nonvanishing. -/
 theorem pairs_line : ElliottHalberstam ↔ ∀ b, Admissible b → Test (line b) b :=
   pair_family fun _ hb => ⟨le_rfl, (line_lt_edge hb).le.trans (edge_lt_T hb).le⟩
+
+/-- The entire interval of widths from the strip threshold up to the
+original cutoff has the same test. No location theorem for zeros is used. -/
+theorem strip_iff (hb : Admissible b) (hu : edge b ≤ H) (he : H ≤ T b) :
+    PairEstimate b ↔ Test H b := (stable_edge hb hu he).iff_test hb
+
+theorem strip_level (hb : Admissible b) (hu : edge b ≤ H) (he : H ≤ T b)
+    (h : Test H b) : ∀ u, u < level b → MaximalAt u := by
+  intro u hlt
+  exact maximalAt_iff.mpr (Direct.pair_sufficient hb
+    (pairEstimate_iff.mp ((strip_iff hb hu he).mpr h)) u hlt)
+
+theorem strip_pairs {w : ℝ → ℝ} (hw : ∀ b, Admissible b → edge b ≤ w b ∧ w b ≤ T b) :
+    ElliottHalberstam ↔ ∀ b, Admissible b → Test (w b) b :=
+  Direct.pair_criterion.trans (forall_congr' fun b =>
+    forall_congr' fun hb => strip_iff hb (hw b hb).1 (hw b hb).2)
+
+theorem strip_pairs_along {w : ℝ → ℝ}
+    (hw : ∀ b, Admissible b → edge b ≤ w b ∧ w b ≤ T b)
+    {β : ℕ → ℝ} (ht : Tendsto β atTop (𝓝 0)) (ha : ∀ n, Admissible (β n)) :
+    ElliottHalberstam ↔ ∀ n, Test (w (β n)) (β n) :=
+  (Direct.pair_sequence ht ha).trans (forall_congr' fun n =>
+    strip_iff (ha n) (hw _ (ha n)).1 (hw _ (ha n)).2)
 
 end
 end EHWindow.Short
