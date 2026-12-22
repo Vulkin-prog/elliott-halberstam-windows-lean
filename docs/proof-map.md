@@ -5,15 +5,15 @@ A reduction counts as partial until every input has been proved in Lean.
 
 | Source | Statement | Status |
 |---|---|---|
-| 1.1 | Pair criterion, including the sequence of levels | Open |
+| 1.1 | Pair criterion, including the sequence of levels | Partial · [pair test ↔ complete square](../Windows/Diagonal.lean) on any subset |
 | 2.1 | Criterion with conductor exclusions and even moments | Open |
 | 2.2 | Covariance, large values and absolute mass | Open |
 | 3.1 | Three Mellin profiles and normal approximation | Open |
 | 4.1 | Weighted progression estimates | Open |
 | 5.1 | Passage back to sharp intervals | Open |
 | 6.1 | Explicit formula in the common window | Open |
-| 7.1 | Equivalence of the moments on any subset | Open |
-| 7.2 | Dyadic second moment | Open |
+| 7.1 | Equivalence of the moments on any subset | Partial · [divisor moments](../Windows/Divisors.lean) proved |
+| 7.2 | Dyadic second moment | [Proved](../Windows/Diagonal.lean) · `dyadic_second_moment` |
 | 8.1 | Fourier estimate for a union of cosets | Open |
 | 10.1 | Asymptotic large sieve on primes | Open |
 | 11.1 | Compression onto blocks | Open |

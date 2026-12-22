@@ -19,3 +19,15 @@ The proof in [Strip](../Windows/Strip.lean) obtains a finite majorization for in
     (1 + a) · (2/π) arctan(exp(−πT)) ≤ b/2 + 2ε.
 
 Thus the lower limit is at least log cot(πb/(4(1+a)))/π. Taking a = 0 and a = b+1 gives exactly the two published bounds. The lower limit is written using eventual lower bounds and includes widths tending to infinity. The interpolation is a consequence of the same harmonic measure calculation.
+
+## Lemma 7.2 and the diagonal
+
+[LocalCount](../Windows/LocalCount.lean) combines the uniform zero count for Dirichlet characters with the Riemann zeta count at conductor one. It enlarges the half-open intervals on the left so that any zero at either endpoint of the **closed** window is included. Each distinct zero is counted with its analytic order of vanishing.
+
+The argument differs from the proof in §7. [Line](../Windows/Line.lean) invokes the proof of Dirichlet nonvanishing imported through the pinned dependency (`New.zeros_on_line New.grh`). In particular this argument uses a stronger input than the large sieve proof in the paper. It does not add a GRH assumption to the statements. On the critical line the transform has absolute value at most one. For q ≤ X and |t| ≤ X/2 one therefore has |Z| ≤ C_b L. For any subset S in that range the weighted diagonal is at most C'_b |S| L². This gives Lemma 7.2 with logarithmic exponent two, and also pays for all moduli in (1.3) at once.
+
+[Diagonal](../Windows/Diagonal.lean) proves both directions of the equivalence between the distinct-character test and the complete square. The same t is used for every modulus. The two maxima over classes can occur at different classes. This step does not establish equivalence with the prime-counting conjecture by itself.
+
+## Divisor estimate of §7
+
+[Divisors](../Windows/Divisors.lean) uses submultiplicativity of the divisor count τ, which follows from factoring each divisor of jk as a product of divisors of j and k. Summing over the τ(n) factorizations of n gives the next harmonic moment from the square of the preceding one. This yields the published exponent 2^(k+1) for the weighted moment of order k. It avoids keeping track of labels on repeated prime factors.
