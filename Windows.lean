@@ -25,3 +25,13 @@ public import Windows.Lift
 public import Windows.ProgressionSum
 public import Windows.Trivial
 public import Windows.Transfer
+public import Windows.SharpBridge
+public import Windows.Centred
+public import Windows.CentreTest
+public import Windows.Remote
+public import Windows.Sample
+public import Windows.ShortAP
+public import Windows.Bulk
+public import Windows.Budget
+public import Windows.Abel
+public import Windows.Forward
