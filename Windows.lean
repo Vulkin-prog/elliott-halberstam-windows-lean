@@ -35,3 +35,17 @@ public import Windows.Bulk
 public import Windows.Budget
 public import Windows.Abel
 public import Windows.Forward
+public import Windows.Kernels
+public import Windows.Interpolate
+public import Windows.Angles
+public import Windows.TrigScale
+public import Windows.Response
+public import Windows.TrigTest
+public import Windows.Regular
+public import Windows.Ramps
+public import Windows.Divide
+public import Windows.Smooth
+public import Windows.Edges
+public import Windows.ScaleSharp
+public import Windows.Reverse
+public import Windows.PairCriterion
