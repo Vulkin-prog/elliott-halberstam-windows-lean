@@ -16,7 +16,7 @@ A reduction counts as partial until every input has been proved in Lean.
 | 7.2 | Dyadic second moment | [Proved](../Windows/Diagonal.lean) · `dyadic_second_moment` |
 | 8.1 | Fourier estimate for a union of cosets | [Proved](../Windows/CosetUnion.lean) · `lemma_8_1` and `one_coset` |
 | 10.1 | Asymptotic large sieve on primes | Open |
-| 11.1 | Compression onto blocks | Open |
+| 11.1 | Compression onto blocks | [Proved](../Windows/Compression.lean) · `Sieve.lemma_11_1` |
 | 11.2 | Projection of prime-supported vectors | [Proved](../Windows/SieveLevel.lean) · `Sieve.lemma_11_2` |
 | 13.1 | Necessary half-width under boundary bounds | [Proved](../Windows/Width.lean) · `necessary_half_width` |
 

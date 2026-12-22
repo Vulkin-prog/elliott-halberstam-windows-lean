@@ -113,3 +113,7 @@ After shifting, the frequencies remain distinct modulo one. A complete-period Gr
 ## §10. Additive expansion
 
 `Sieve.relative_exact` gives the coefficient at conductor $c\ell$ by Möbius inversion. If the two parameters share a prime, removing one factor of that prime leaves the totient ratio unchanged and removes no coprime divisor. Summation over the sharp band gives a uniform bound of two. After the additive sieve from the pinned library, `Sieve.bigK_op` bounds the off-diagonal form by $66Q^2$ times the two Euclidean norms when $1\le M\le Q^2$. The operator estimates are expressed as inequalities on all pairs of complex input vectors.
+
+## Lemma 11.1. Quantitative compression
+
+Partial summation over the exact additive denominators gives the factor $28M/D+8Q/K$ for the weighted sample products. This avoids organizing the denominators in dyadic intervals. In units of $Q^2/P$, the high-index part costs at most 109, truncating the totient costs 6, and the block approximation costs 150. The frozen matrix annihilates each residual vector by residue-class orthogonality. Thus `residual_bound` has constant 265 with one input in the orthogonal complement. `compression_diff` gives constant 1060 for arbitrary inputs and includes the difference of two nested compressions.

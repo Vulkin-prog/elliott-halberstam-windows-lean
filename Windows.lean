@@ -78,3 +78,11 @@ public import Windows.ModeCoeff
 public import Windows.SieveKernel
 public import Windows.Forms
 public import Windows.RationalSieve
+public import Windows.DenominatorSum
+public import Windows.HighK
+public import Windows.Distance
+public import Windows.TruncPhi
+public import Windows.ChangeDivisor
+public import Windows.Slope
+public import Windows.ShortBounds
+public import Windows.Compression
