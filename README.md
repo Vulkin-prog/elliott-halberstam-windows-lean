@@ -6,6 +6,8 @@ How much information on zeros is needed to recover the distribution of primes in
 
 [Read the 29 statements](WindowChallenge.lean) · [See the proofs](WindowSolution.lean) · [Find a result by number](docs/proof-map.md) · [Changes from the paper](docs/changes.md)
 
+**Supplementary branch** · [Shorter windows for the signed pair criterion](ProofNotes/README.md). These additions are separate from the 29 Comparator statements on the main branch.
+
 ## The pair criterion
 
 Write $\Delta(x;q,a)$ for the sum of von Mangoldt weights in the reduced class $a$ up to $x$, less $x/\varphi(q)$. The form of Elliott–Halberstam here asks for

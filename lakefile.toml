@@ -23,3 +23,7 @@ leanOptions = { autoImplicit = false }
 [[lean_lib]]
 name = "WindowSolution"
 leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ProofNotes"
+leanOptions = { autoImplicit = false }
